@@ -4,6 +4,7 @@ const INK := Color("101721")
 const IVORY := Color("e5d6b3")
 const MUTED := Color("8497ab")
 const GOLD := Color("f0a758")
+const SEALED := Color("a8c1d8")
 const LOCATIONS := {
 	"atrio_1": Vector2(54, 74), "atrio_2": Vector2(111, 74), "atrio_3": Vector2(168, 74),
 	"torre": Vector2(142, 54), "desague": Vector2(221, 163),
@@ -33,32 +34,24 @@ func _draw() -> void:
 	draw_line(Vector2(23, 36), Vector2(463, 36), Color("313e4d"))
 	var revealed := expedition.discovered.duplicate() as Dictionary
 	for visited: String in expedition.discovered:
-		for neighbor: String in expedition.neighbors(visited, masks):
+		for neighbor: String in expedition.connections(visited):
 			revealed[neighbor] = true
-	for passage in expedition.PASSAGES:
-		if passage[6].is_empty() or masks.has(passage[6]):
-			continue
-		if expedition.discovered.has(passage[0]) or expedition.discovered.has(passage[3]):
-			revealed[passage[0]] = true
-			revealed[passage[3]] = true
-			var start: Vector2 = LOCATIONS[passage[0]]
-			var end: Vector2 = LOCATIONS[passage[3]]
-			draw_dashed_line(start, end, Color("6a7e92"), 1, 4)
-			draw_circle((start + end) * 0.5, 3, Color("a8c1d8"))
-	if expedition.discovered.has("capilla_2") and not expedition.missions.completed.has("mameluco"):
-		revealed["capilla_3"] = true
-		draw_dashed_line(LOCATIONS["capilla_2"], LOCATIONS["capilla_3"], Color("6a7e92"), 1, 4)
 	var drawn: Dictionary = {}
 	for room: String in revealed:
-		for neighbor: String in expedition.neighbors(room, masks):
+		for neighbor: String in expedition.connections(room):
 			if not revealed.has(neighbor) or not LOCATIONS.has(neighbor) or not LOCATIONS.has(room):
 				continue
 			var key := room + "/" + neighbor
 			if drawn.has(neighbor + "/" + room):
 				continue
 			drawn[key] = true
-			var explored: bool = expedition.discovered.has(room) and expedition.discovered.has(neighbor)
-			draw_line(LOCATIONS[room], LOCATIONS[neighbor], MUTED if explored else Color("394957"), 2)
+			var start: Vector2 = LOCATIONS[room]
+			var end: Vector2 = LOCATIONS[neighbor]
+			if expedition.passage_block_reason(room, neighbor, masks).is_empty():
+				var explored: bool = expedition.discovered.has(room) and expedition.discovered.has(neighbor)
+				draw_line(start, end, MUTED if explored else Color("394957"), 2)
+			else:
+				draw_dashed_line(start, end, SEALED, 1, 4)
 	for room: String in revealed:
 		if not LOCATIONS.has(room):
 			continue
@@ -90,3 +83,5 @@ func _draw() -> void:
 	draw_string(font, Vector2(252, 257), "Recorrido", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, MUTED)
 	draw_rect(Rect2(327, 249, 13, 8), MUTED, false)
 	draw_string(font, Vector2(346, 257), "Por explorar", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, MUTED)
+	draw_dashed_line(Vector2(411, 253), Vector2(424, 253), SEALED, 1, 3)
+	draw_string(font, Vector2(430, 257), "Sellado", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, SEALED)

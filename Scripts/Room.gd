@@ -35,6 +35,9 @@ var mission_journal: Control
 const MAP_SCRIPT = preload("res://Scripts/UI/ExpeditionMap.gd")
 var expedition_map: Control
 var passage_doors: Array[Area2D] = []
+var door_feedback: Label
+var door_feedback_door: Area2D
+var door_feedback_time := 0.0
 var expedition_badge: Label
 var badge_pulse := 0.0
 var expedition_player: Node
@@ -154,14 +157,14 @@ func _setup_expedition(player: Node) -> void:
 		if room_id == passage[0] or room_id == passage[3]:
 			var from_a: bool = room_id == passage[0]
 			_add_door("↕", passage[3] if from_a else passage[0], "passage_%d" % index,
-				passage[1] if from_a else passage[4], passage[6],
+				passage[1] if from_a else passage[4], not passage[6].is_empty(),
 				passage[7 if from_a else 8] if passage.size() > 7 else 208.0)
 	if expedition.parents.has(room_id) and room_id not in ["osario", "cisterna", "torre", "desague"]:
 		_add_door("‹", expedition.parents[room_id], "return_door", 18)
 	if room_id == "cripta_2":
-		_add_door("◆", expedition.shortcut_room, "shortcut_destination", 1100, expedition.SHORTCUT_MASK)
+		_add_door("◆", expedition.shortcut_room, "shortcut_destination", 1100, true)
 	elif room_id == expedition.shortcut_room:
-		_add_door("◆", "cripta_2", "shortcut_origin", 168, expedition.SHORTCUT_MASK)
+		_add_door("◆", "cripta_2", "shortcut_origin", 168, true)
 
 	if EXPLORATION_LOOT.has(room_id):
 		var loot: Array = EXPLORATION_LOOT[room_id]
@@ -208,6 +211,17 @@ func _setup_expedition(player: Node) -> void:
 	mission_journal.position = Vector2(51, 43)
 	mission_journal.expedition = expedition
 	overlay.add_child(mission_journal)
+	door_feedback = Label.new()
+	door_feedback.position = Vector2(60, 326)
+	door_feedback.size = Vector2(520, 24)
+	door_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	door_feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	door_feedback.add_theme_font_size_override("font_size", 13)
+	door_feedback.add_theme_color_override("font_color", Color("e5d6b3"))
+	door_feedback.add_theme_color_override("font_outline_color", Color("101721"))
+	door_feedback.add_theme_constant_override("outline_size", 6)
+	door_feedback.hide()
+	overlay.add_child(door_feedback)
 
 func _setup_missions(expedition: RefCounted) -> void:
 	var quest: Array = WORLD_MISSIONS.get(room_id, [])
@@ -273,19 +287,18 @@ func _place_pickup(data: ItemData, location: Vector2, id := "") -> void:
 	pickup.unique_id = id
 	add_child(pickup)
 
-func _add_door(caption: String, target: String, spawn: String, x: float, mask := "", y := 208.0) -> void:
+func _add_door(caption: String, target: String, spawn: String, x: float, sealed_style := false, y := 208.0) -> void:
 	var door := Area2D.new()
 	door.set_script(EXIT_SCRIPT)
 	door.position = Vector2(x, y)
 	door.size = Vector2(20, 80)
 	door.target_room = target
 	door.target_spawn = spawn
-	door.required_mask = mask
 	door.manual_interaction = true
 	door.draw_frame = false
 	var arch := Sprite2D.new()
 	arch.texture = preload("res://Sprites/Environment/Atrio/arch_exit.png")
-	arch.modulate = Color("bfaa8f") if mask.is_empty() else Color("92aaba")
+	arch.modulate = Color("92aaba") if sealed_style else Color("bfaa8f")
 	arch.z_index = -1
 	door.add_child(arch)
 	add_child(door)
@@ -295,7 +308,10 @@ func _register_door(door: Area2D, caption := "↕") -> void:
 	var label := Label.new()
 	label.name = "Glyph"
 	label.text = caption
-	label.position = Vector2(-5, -48)
+	label.position = Vector2(-24, -48)
+	label.size = Vector2(48, 0)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 10)
 	label.add_theme_constant_override("outline_size", 4)
 	door.add_child(label)
@@ -319,11 +335,19 @@ func _process(delta: float) -> void:
 			masks.append(mask.id)
 	for door in passage_doors:
 		var glyph := door.get_node("Glyph") as Label
-		var locked: bool = not door.required_mask.is_empty() and not masks.has(door.required_mask)
-		if door.target_room == "capilla_3":
-			locked = locked or not expedition.missions.completed.has("mameluco")
-		glyph.text = "◆" if locked else ("[%s]" % InputHints.key_text(&"interact") if _near_passage(door) else "↕")
+		var locked: bool = not door.expedition_block_reason(room_id, masks).is_empty()
+		var nearby := _near_passage(door)
+		if nearby:
+			glyph.text = "[%s] ◆" % InputHints.key_text(&"interact") if locked else "[%s]" % InputHints.key_text(&"interact")
+		else:
+			glyph.text = "◆" if locked else "↕"
 		glyph.modulate = Color("a8c1d8") if locked else Color("edcb90")
+		if door == door_feedback_door and (not locked or not nearby):
+			door_feedback.hide()
+	if door_feedback.visible:
+		door_feedback_time -= delta
+		if door_feedback_time <= 0.0:
+			door_feedback.hide()
 
 	badge_pulse = maxf(0.0, badge_pulse - delta)
 	if badge_pulse == 0.0 and not expedition.take_message().is_empty():
@@ -382,7 +406,15 @@ func _unhandled_input(event: InputEvent) -> void:
 					closest = door
 					distance = candidate
 		if closest:
-			closest.try_travel(expedition_player)
+			var masks: Array = expedition_player.inventory.to_state().masks
+			var reason: String = closest.expedition_block_reason(room_id, masks)
+			if reason.is_empty():
+				closest.try_travel(expedition_player)
+			else:
+				door_feedback_door = closest
+				door_feedback_time = 3.0
+				door_feedback.text = reason
+				door_feedback.show()
 			get_viewport().set_input_as_handled()
 			return
 	var key := event as InputEventKey

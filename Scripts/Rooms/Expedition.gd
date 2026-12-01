@@ -5,6 +5,7 @@ const MissionTree = preload("res://Scripts/Rooms/MissionTree.gd")
 var missions := MissionTree.new()
 const ROOT := "atrio_1"
 const GOAL := "capilla_3"
+const EPILOGUE := "epilogo"
 const TREE := {
 	"atrio_1": ["atrio_2", "osario"], "atrio_2": ["atrio_3", "torre"], "atrio_3": ["cripta_1"],
 	"osario": ["desague"], "cripta_1": ["cripta_2"], "cripta_2": ["cripta_3", "cisterna"], "cripta_3": ["cripta_4"],
@@ -24,6 +25,11 @@ const PASSAGES := [
 const MYRRH := "Poción de Mirra"
 const BAG_CAPACITY := 6
 const SHORTCUT_MASK := "mask_ember"
+const REQUIREMENTS := {
+	SHORTCUT_MASK: ["mask", "Necesitas la Máscara de Ascua."],
+	"mameluco": ["mission", "Derrota al Mameluco de Saladino."],
+	"cruzada": ["mission", "Derrota al Abad Sellado."],
+}
 
 var bag: Array[String] = []
 var loose_items: Dictionary = {}
@@ -43,35 +49,48 @@ func setup(seed_value: int = -1) -> void:
 		rng.seed = seed_value
 	shortcut_room = ["cripta_4", "capilla_1"][rng.randi_range(0, 1)]
 	_build(ROOT, "")
+	for passage in PASSAGES:
+		_connect(passage[0], passage[3], passage[6])
+	_connect("cripta_2", shortcut_room, SHORTCUT_MASK)
+	_connect("capilla_2", GOAL, "mameluco")
 	missions.complete("despertar")
 
 func _build(room: String, parent_room: String) -> void:
 	var children: Array = TREE.get(room, [])
-	graph[room] = children.duplicate()
+	var passages := {}
+	for child: String in children:
+		passages[child] = ""
 	if not parent_room.is_empty():
 		parents[room] = parent_room
-		graph[room].append(parent_room)
+		passages[parent_room] = ""
+	graph[room] = passages
 	for child: String in children:
 		_build(child, room)
 
+func _connect(from: String, to: String, requirement: String) -> void:
+	graph[from][to] = requirement
+	graph[to][from] = requirement
+
+func connections(room: String) -> Array:
+	var passages: Dictionary = graph.get(room, {})
+	return passages.keys()
+
+## La cadena vacía indica un paso abierto. Las conexiones del mapa sólo incluyen salas.
+func passage_block_reason(from: String, to: String, masks: Array) -> String:
+	var requirement: Variant = "cruzada" if from == GOAL and to == EPILOGUE else graph.get(from, {}).get(to)
+	if requirement == null:
+		return "No hay paso por aquí."
+	if requirement == "":
+		return ""
+	var rule: Array = REQUIREMENTS[requirement]
+	var met := masks.has(requirement) if rule[0] == "mask" else missions.completed.has(requirement)
+	return "" if met else rule[1]
+
 func neighbors(room: String, masks: Array) -> Array:
-	var result: Array = graph.get(room, []).duplicate()
-	if room == "capilla_2" and not missions.completed.has("mameluco"):
-		result.erase("capilla_3")
-	for passage in PASSAGES:
-		var other: String = passage[3] if passage[0] == room else passage[0] if passage[3] == room else ""
-		if other.is_empty():
-			continue
-		if passage[6].is_empty() or masks.has(passage[6]):
-			if not result.has(other):
-				result.append(other)
-		else:
-			result.erase(other)
-	if masks.has(SHORTCUT_MASK):
-		if room == "cripta_2":
-			result.append(shortcut_room)
-		elif room == shortcut_room:
-			result.append("cripta_2")
+	var result := []
+	for other: String in connections(room):
+		if passage_block_reason(room, other, masks).is_empty():
+			result.append(other)
 	return result
 
 func move(from: String, to: String) -> void:

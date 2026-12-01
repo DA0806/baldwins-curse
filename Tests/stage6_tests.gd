@@ -31,6 +31,7 @@ func _run() -> void:
 	await _test_first_run_and_new_game()
 	await _test_pause()
 	await _test_title_continue_and_reopen()
+	await _test_expedition_preserves_campaign()
 	await _test_bad_files()
 	await _test_completed_and_replace()
 	await _test_settings()
@@ -144,8 +145,13 @@ func _test_first_run_and_new_game() -> void:
 	var result := saved()
 	check(result.status == SaveGame.Status.OK and result.data.checkpoint.room_id == "atrio_1", "la partida nueva queda guardada en el inicio")
 	player.inventory.from_state({"weapons": ["copper_sword", ""], "masks": ["mask_vow"]})
-	session.travel("atrio_2", "checkpoint_atrio_2", player)
-	await wait_scene("Atrio2", room.get_instance_id())
+	player.respawn_at(room.get_node("Exit").global_position + Vector2(0, 16))
+	var next_room := await wait_scene("Atrio2", room.get_instance_id())
+	check(next_room != null, "caminar por la puerta en campaña lleva al Atrio 2")
+	if next_room == null:
+		return
+	check(player.global_position.distance_to(room.get_spawn_position("from_atrio_1")) < 4.0, "la puerta usa el punto de llegada de campaña")
+	player.respawn_at(room.get_node("Spawns/checkpoint_atrio_2").global_position)
 	await ticks(4)
 	result = saved()
 	check(result.status == SaveGame.Status.OK and result.data.checkpoint.spawn_id == "checkpoint_atrio_2", "encender el brasero guarda en disco")
@@ -234,6 +240,23 @@ func _test_title_continue_and_reopen() -> void:
 	await tap(&"ui_accept")
 	await wait_scene("Atrio2")
 	check(player.inventory.carried_masks.size() == 1 and session.collected.size() == saved().data.checkpoint.collected.size(), "cargar dos veces seguidas no duplica objetos")
+
+func _test_expedition_preserves_campaign() -> void:
+	print("\n# Muerte en expedición con una campaña guardada")
+	var campaign := FileAccess.get_file_as_string(SaveGame.path())
+	await title()
+	await tap(&"ui_accept")
+	await wait_scene("Intro")
+	await tap(&"interact")
+	var atrium := await wait_scene("Atrio1")
+	check(atrium != null and session.expedition != null, "la expedición se puede iniciar con una campaña guardada")
+	if atrium == null or session.expedition == null:
+		return
+	session.expedition.bag.append(session.expedition.MYRRH)
+	player.health.take_damage(100000.0)
+	var restarted := await wait_scene("Atrio1", atrium.get_instance_id())
+	check(restarted != null and session.expedition.bag.is_empty(), "morir reinicia el intento y vacía la bolsa")
+	check(not campaign.is_empty() and FileAccess.get_file_as_string(SaveGame.path()) == campaign, "la muerte en expedición conserva intacto el archivo de campaña")
 
 func _test_bad_files() -> void:
 	print("\n# Archivos dañados, incompletos y de otra versión")

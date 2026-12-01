@@ -249,9 +249,7 @@ func travel(room_id: String, spawn_id: String, player: Node) -> bool:
 	if expedition:
 		var current: String = get_tree().current_scene.room_id
 		var masks: Array = player.inventory.to_state().masks
-		if room_id == "capilla_3" and not (expedition.missions.available("cruzada") or expedition.missions.completed.has("cruzada")):
-			return false
-		if not expedition.neighbors(current, masks).has(room_id):
+		if not expedition.passage_block_reason(current, room_id, masks).is_empty():
 			return false
 		var loose: Array[Dictionary] = []
 		for node in get_tree().get_nodes_in_group(ItemPickup.GROUP):
@@ -266,8 +264,10 @@ func travel(room_id: String, spawn_id: String, player: Node) -> bool:
 func finish_run() -> void:
 	if _changing or finished:
 		return
-	if expedition and not expedition.missions.completed.has("cruzada"):
-		return
+	if expedition:
+		var current: String = get_tree().current_scene.room_id
+		if not expedition.passage_block_reason(current, expedition.EPILOGUE, []).is_empty():
+			return
 	finished = true
 	if expedition:
 		expedition.add_record(records, run_time)

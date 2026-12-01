@@ -105,12 +105,17 @@ func _run() -> void:
 	for frame in range(5):
 		await process_frame
 	check(not paused and player.inventory.get_weapon(0) == blade and drop.item_data == mace, "chosen slot changes and replaced gear stays in the room")
+	drop.player_in_range = null # Clear the simulated pickup range before using real keyboard input.
 	player.inventory.equip_weapon(0, mace)
 	player.inventory.equip_weapon(1, null)
 	session.mark_collected("atrio_1/copper_sword")
-	check(session.travel("atrio_2", "from_atrio_1", player), "cross through connected room")
+	player.respawn_at(room.get_node("Exit").global_position + Vector2(0, 16))
+	for frame in range(4):
+		await physics_frame
+	check(current_scene == room and session.can_pause(), "walking into a campaign-style door does not force travel in expedition")
+	await press_key(KEY_R)
 	room = await wait_room("atrio_2")
-	check(room != null, "reaches second room")
+	check(room != null, "interacting with the open door reaches the second room")
 	if room == null:
 		quit(1)
 		return
@@ -119,7 +124,7 @@ func _run() -> void:
 	player.global_position = Vector2(18, 224)
 	for frame in range(4):
 		await physics_frame
-	check(current_scene == room, "walking into the return door does not force travel")
+	check(current_scene == room and session.can_pause(), "walking into the return door does not force travel")
 	await press_key(KEY_R)
 	room = await wait_room("atrio_1")
 	check(room != null, "physical return door goes backwards")
@@ -166,19 +171,41 @@ func _run() -> void:
 	player = get_first_node_in_group("player")
 	for frame in range(4):
 		await process_frame
-	player.global_position = Vector2(700, 224)
+	player.respawn_at(Vector2(700, 224))
+	await press_key(KEY_M)
+	var cistern_hint: Label
+	for door: Area2D in room.passage_doors:
+		if door.target_room == "cisterna":
+			cistern_hint = door.get_node("Glyph") as Label
+			break
+	var cistern_reason: String = session.expedition.passage_block_reason("cripta_2", "cisterna", [])
+	check(room.expedition_map.visible and cistern_reason.contains("Máscara de Ascua")
+		and session.expedition.connections("cripta_2").has("cisterna")
+		and not session.expedition.neighbors("cripta_2", []).has("cisterna"), "the graph marks the Cistern crossing sealed and identifies the Ember Mask")
+	check(cistern_hint != null and cistern_hint.text.contains("[R]") and cistern_hint.text.contains("◆"), "the nearby Cistern door shows R and a seal mark")
 	await press_key(KEY_R)
-	check(current_scene == room, "the Cistern door stays closed without its mask")
+	check(current_scene == room and session.can_pause(), "the Cistern door stays closed without its mask")
+	var feedback := room.get("door_feedback") as Label
+	check(feedback != null and feedback.is_visible_in_tree() and feedback.text == cistern_reason,
+		"R at the sealed Cistern displays the same Ember Mask requirement")
 	player.inventory.add_or_swap_mask(load("res://Items/Masks/Mask_Ember.tres"))
+	await process_frame
+	await process_frame
+	var map_masks: Array = room.expedition_map.masks
+	check(map_masks.has("mask_ember") and session.expedition.neighbors("cripta_2", map_masks).has("cisterna")
+		and session.expedition.passage_block_reason("cripta_2", "cisterna", map_masks).is_empty(), "the map receives the mask and its graph opens the Cistern without leaving the room")
+	check(cistern_hint != null and cistern_hint.text == "[R]" and feedback != null and not feedback.visible,
+		"the Cistern prompt loses the seal mark and clears outdated feedback")
 	await press_key(KEY_R)
 	room = await wait_room("cisterna")
 	check(room != null, "the Ember Mask opens the physical Cistern door")
 	if room == null:
 		quit(1)
 		return
+	player = get_first_node_in_group("player")
+	check(player.global_position.distance_to(room.get_spawn_position("passage_2")) < 4.0, "the Cistern door arrives at its passage spawn")
 	for frame in range(4):
 		await process_frame
-	player = get_first_node_in_group("player")
 	player.global_position = Vector2(974, 224)
 	await press_key(KEY_R)
 	room = await wait_room("cripta_4")

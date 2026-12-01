@@ -96,7 +96,22 @@ func run() -> void:
 	await cross("cripta_4", "from_cripta_3")
 	await cross("capilla_1", "from_cripta_4")
 	room = await cross("capilla_2", "from_capilla_1")
-	check(not session.travel("capilla_3", "from_capilla_2", get_first_node_in_group("player")), "last chapel is sealed before the champion falls")
+	player = get_first_node_in_group("player")
+	player.respawn_at(room.get_node("Exit").global_position + Vector2(0, 16))
+	await press_key(KEY_M)
+	var masks: Array = room.expedition_map.masks
+	var chapel_reason: String = session.expedition.passage_block_reason("capilla_2", "capilla_3", masks)
+	check(room.expedition_map.visible and chapel_reason.contains("Mameluco de Saladino")
+		and session.expedition.connections("capilla_2").has("capilla_3")
+		and session.expedition.route("capilla_2", "capilla_3", masks).is_empty(), "the map graph blocks the last chapel until the Mameluke falls")
+	var chapel_hint := room.get_node("Exit/Glyph") as Label
+	check(chapel_hint.text.contains("[R]") and chapel_hint.text.contains("◆"), "the nearby last chapel door shows R and a seal mark")
+	check(not session.travel("capilla_3", "from_capilla_2", player), "direct travel respects the last chapel seal")
+	await press_key(KEY_R)
+	check(current_scene == room and session.can_pause(), "the last chapel does not open when R is pressed before the champion falls")
+	var feedback := room.get("door_feedback") as Label
+	check(feedback != null and feedback.is_visible_in_tree() and feedback.text == chapel_reason,
+		"R at the sealed chapel displays the Mameluke requirement")
 	var enemy := room.get_node_or_null("Mameluco")
 	if enemy == null:
 		check(false, "champion failed to spawn")
@@ -104,7 +119,19 @@ func run() -> void:
 		return
 	enemy.get_node("Health").take_damage(9999)
 	check(session.expedition.missions.available("cruzada"), "defeating the champion opens the crusade")
-	room = await cross("capilla_3", "from_capilla_2")
+	check(session.expedition.passage_block_reason("capilla_2", "capilla_3", masks).is_empty()
+		and session.expedition.route("capilla_2", "capilla_3", masks) == ["capilla_2", "capilla_3"], "the map graph opens the last chapel immediately after defeating the Mameluke")
+	await process_frame
+	await process_frame
+	check(chapel_hint.text == "[R]" and feedback != null and not feedback.visible,
+		"the last chapel prompt loses the seal mark and clears outdated feedback")
+	await press_key(KEY_R)
+	room = await wait_for("capilla_3")
+	check(room != null, "pressing R now opens the physical last chapel door")
+	if room == null:
+		return
+	player = get_first_node_in_group("player")
+	check(player.global_position.distance_to(room.get_spawn_position("from_capilla_2")) < 4.0, "the last chapel door arrives at its matching spawn")
 	var abbot := room.get_node("Encounter/Abbot")
 	abbot.get_node("Health").take_damage(9999)
 	check(session.expedition.missions.completed.size() == 10, "all ten missions can be completed in one run")
