@@ -11,6 +11,13 @@ const PATHS: Dictionary = {
 	"crypt_mace": "res://Items/Weapons/Crypt_Mace.tres",
 	"mask_vow": "res://Items/Masks/Mask_Vow.tres",
 	"mask_ember": "res://Items/Masks/Mask_Ember.tres",
+	"vigil_blade": "res://Items/Weapons/Vigil_Blade.tres",
+	"crusader_axe": "res://Items/Weapons/Crusader_Axe.tres",
+	"mask_pilgrim": "res://Items/Masks/Mask_Pilgrim.tres",
+	"mask_penitent": "res://Items/Masks/Mask_Penitent.tres",
+	"mask_blind_king": "res://Items/Masks/Blind_King.tres",
+	"mask_lazarus": "res://Items/Masks/Lazarus.tres",
+	"mask_molten_crown": "res://Items/Masks/Molten_Crown.tres",
 }
 
 static func has_item(id: String) -> bool:

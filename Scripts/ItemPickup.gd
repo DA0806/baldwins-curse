@@ -58,6 +58,8 @@ func _ready() -> void:
 	if prompt_label:
 		prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		prompt_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		prompt_label.add_theme_font_size_override("font_size", 10)
+		prompt_label.add_theme_constant_override("outline_size", 5)
 	
 	update_appearance()
 	_setup_shine()
@@ -122,6 +124,11 @@ func update_appearance() -> void:
 		sprite.scale = Vector2.ONE * item_data.world_scale
 		if show_key_prompt:
 			prompt_label.text = "[%s] %s" % [InputHints.key_text(&"interact"), item_data.name]
+			if RunSession.of(self).expedition:
+				if item_data is WeaponData:
+					prompt_label.text += "\n%d daño · %d alcance" % [item_data.base_damage, item_data.reach]
+				elif item_data is MaskData:
+					prompt_label.text += "\n" + item_data.description
 		else:
 			prompt_label.text = item_data.name
 	else:
@@ -141,11 +148,19 @@ func can_be_picked_by(inventory: PlayerInventory) -> bool:
 ## Entrega el objeto al inventario en rango. La entrada la decide el jugador
 ## (Player.try_interact): el pickup ya no escucha el teclado por su cuenta.
 ## Devuelve un PlayerInventory.PickupStatus.
-func pick_up() -> int:
+func pick_up(replacement := -1) -> int:
 	if not item_data or not player_in_range:
 		return PlayerInventory.PickupStatus.REJECTED
 	
-	var outcome := player_in_range.pick_up_item(item_data)
+	var session := RunSession.of(self)
+	if replacement < 0 and session.expedition:
+		var full_weapon := item_data is WeaponData and not player_in_range.weapons.has(null)
+		var full_mask := item_data is MaskData and player_in_range.carried_masks.size() >= player_in_range.max_carried_masks
+		if full_weapon or full_mask:
+			var loadout = load("res://Scripts/UI/LoadoutPanel.gd")
+			loadout.open_for(session, player_in_range, self)
+			return PlayerInventory.PickupStatus.PENDING
+	var outcome := player_in_range.pick_up_item(item_data, replacement)
 	if outcome.status != PlayerInventory.PickupStatus.REJECTED:
 		# Lo que quede aquí (el objeto desplazado) ya es transitorio.
 		if not unique_id.is_empty():

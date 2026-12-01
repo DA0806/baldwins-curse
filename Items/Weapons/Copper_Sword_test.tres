@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_ql3g7")
 id = "copper_sword"
-name = "Copper Sword"
+name = "Espada de cobre"
 icon = ExtResource("1_4tlhe")
 metadata/_custom_type_script = "uid://212wcwlgtnod"
 equipped_texture = ExtResource("3_equipped")

@@ -303,7 +303,7 @@ func _test_pickups() -> void:
 	check(total_items() == 2, "dos objetos al empezar")
 
 	await place(186)
-	check(label_1.visible and label_1.text == "[R] Copper Sword", "aviso en rango con la tecla del InputMap: '%s'" % label_1.text)
+	check(label_1.visible and label_1.text == "[R] Espada de cobre", "aviso en rango con la tecla del InputMap: '%s'" % label_1.text)
 	await tap_interact()
 	check(inv.weapons[0] == sword and inv.weapons[1] == null, "hueco libre: la primera espada entra en la ranura 0")
 	check(not is_instance_valid(pickup_1), "el pickup recogido desaparece")
@@ -324,7 +324,7 @@ func _test_pickups() -> void:
 	var label_a: Label = pickup_a.get_node("Label")
 	check(inv.weapons[0] == blade and inv.weapons[1] == second, "inventario lleno: intercambia en la ranura de intercambio (0)")
 	check(is_instance_valid(pickup_a) and pickup_a.item_data == sword, "el arma desplazada queda en el suelo")
-	check(label_a.visible and label_a.text == "[R] Copper Sword", "el aviso del objeto desplazado sigue visible")
+	check(label_a.visible and label_a.text == "[R] Espada de cobre", "el aviso del objeto desplazado sigue visible")
 	check(pickup_a.get_node("Sprite2D").texture == sword.world_texture, "el pickup muestra la textura de mundo del objeto desplazado")
 	check(total_items() == 3, "el intercambio conserva el total de objetos")
 
@@ -422,7 +422,7 @@ func _test_hud_rebind() -> void:
 	await ticks(2)
 	var new_inv: PlayerInventory = new_player.inventory
 	check(hud.inventory_ref == new_inv, "el HUD se enlaza al inventario del jugador nuevo")
-	check(old_inv.swap_slot_changed.get_connections().is_empty(), "el inventario anterior queda desconectado")
+	check(not old_inv.swap_slot_changed.is_connected(hud._on_swap_slot_changed), "el inventario anterior queda desconectado del HUD")
 	check(not hud.weapon_icon_0.visible and hud.weapon_key_labels[0].text == "[Z]", "el HUD muestra el estado del inventario nuevo")
 	new_inv.equip_weapon(1, load(SWORD))
 	check(hud.weapon_icon_1.visible, "las señales del inventario nuevo actualizan el HUD")

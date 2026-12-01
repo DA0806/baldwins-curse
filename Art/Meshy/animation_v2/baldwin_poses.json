@@ -93,160 +93,160 @@
     "poses": [
       {
         "hand": [
-          8.2991,
-          -4.7757
+          9.6619,
+          -4.5939
         ],
-        "angle": 0.55,
+        "angle": 0.5,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.4298,
-          -4.8092
+          10.5274,
+          -5.2215
         ],
-        "angle": 0.55,
+        "angle": 0.45408,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.8372,
-          -4.2321
+          11.4488,
+          -5.255
         ],
-        "angle": 0.55,
+        "angle": 0.41515,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.3835,
-          -3.378
+          12.2109,
+          -4.7897
         ],
-        "angle": 0.55,
+        "angle": 0.38913,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.6264,
-          -2.957
+          12.3572,
+          -4.2979
         ],
-        "angle": 0.55,
+        "angle": 0.38,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.296,
-          -3.4111
+          11.6082,
+          -4.2258
         ],
-        "angle": 0.55,
+        "angle": 0.38913,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.0928,
-          -3.6079
+          10.8939,
+          -3.555
         ],
-        "angle": 0.55,
+        "angle": 0.41515,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.5721,
-          -4.2246
+          9.6612,
+          -3.2324
         ],
-        "angle": 0.55,
+        "angle": 0.45408,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.0258,
-          -4.8853
+          8.2158,
+          -3.2079
         ],
-        "angle": 0.55,
+        "angle": 0.5,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          7.7438,
-          -5.1681
+          6.931,
+          -3.2403
         ],
-        "angle": 0.55,
+        "angle": 0.54592,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          7.7993,
-          -4.939
+          6.0482,
+          -3.1458
         ],
-        "angle": 0.55,
+        "angle": 0.58485,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.0676,
-          -4.4009
+          5.7201,
+          -2.8711
         ],
-        "angle": 0.55,
+        "angle": 0.61087,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.4498,
-          -3.7199
+          6.0256,
+          -2.5741
         ],
-        "angle": 0.55,
+        "angle": 0.62,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.3742,
-          -3.7746
+          6.3149,
+          -3.2185
         ],
-        "angle": 0.55,
+        "angle": 0.61087,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.4174,
-          -3.9001
+          7.1369,
+          -3.796
         ],
-        "angle": 0.55,
+        "angle": 0.58485,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.4205,
-          -4.264
+          8.3652,
+          -4.2189
         ],
-        "angle": 0.55,
+        "angle": 0.54592,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
@@ -261,100 +261,100 @@
     "poses": [
       {
         "hand": [
-          7.7468,
-          -9.3395
+          10.017,
+          -5.971
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.9352,
-          -6.2611
+          10.017,
+          -5.971
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.4105,
-          -6.728
+          6.375,
+          -11.2327
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          7.0948,
-          -10.443
+          8.3263,
+          -8.1069
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.9354,
-          -6.2611
+          10.0173,
+          -5.971
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          7.9921,
-          -9.081
+          9.657,
+          -6.2971
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.9369,
-          -6.2605
+          9.9355,
+          -6.0823
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.9361,
-          -6.2604
+          10.0189,
+          -5.9701
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.5387,
-          -6.8392
+          10.0187,
+          -5.9706
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          7.9454,
-          -9.0816
+          10.0179,
+          -5.9704
         ],
-        "angle": -0.35,
+        "angle": -0.2,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
@@ -699,50 +699,50 @@
       },
       {
         "hand": [
-          9.3321,
-          -6.032
+          8.8369,
+          -5.8868
         ],
-        "angle": 0.17332,
+        "angle": 0.09848,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.3569,
-          -10.9597
+          4.9229,
+          -13.7551
         ],
-        "angle": -0.60219,
+        "angle": -0.79001,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.0962,
-          -15.931
+          1.1826,
+          -19.0093
         ],
-        "angle": -1.24475,
+        "angle": -1.41632,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.9191,
-          -14.2591
+          4.0584,
+          -15.1192
         ],
-        "angle": -1.03111,
+        "angle": -1.03673,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.9226,
-          -7.6542
+          8.4355,
+          -8.1833
         ],
-        "angle": -0.12,
+        "angle": -0.4,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
@@ -756,40 +756,40 @@
     "poses": [
       {
         "hand": [
-          10.9226,
-          -7.6542
+          8.4355,
+          -8.1833
         ],
-        "angle": -0.12,
+        "angle": -0.4,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.6861,
-          -7.0508
+          10.3127,
+          -6.173
         ],
-        "angle": -0.05778,
+        "angle": -0.2237,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.2661,
-          -6.0884
+          11.8533,
+          -4.4631
         ],
-        "angle": 0.05778,
+        "angle": 0.1037,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.0521,
-          -5.6414
+          12.8382,
+          -3.5438
         ],
-        "angle": 0.12,
+        "angle": 0.28,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
@@ -803,50 +803,50 @@
     "poses": [
       {
         "hand": [
-          10.0521,
-          -5.6414
+          12.8382,
+          -3.5438
         ],
-        "angle": 0.12,
+        "angle": 0.28,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.2677,
-          -4.7266
+          11.4299,
+          -2.8453
         ],
-        "angle": 0.35044,
+        "angle": 0.50437,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.6879,
-          -4.2263
+          10.3626,
+          -2.5179
         ],
-        "angle": 0.50084,
+        "angle": 0.64832,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.5108,
-          -4.2904
+          9.6149,
+          -3.1241
         ],
-        "angle": 0.5165,
+        "angle": 0.617,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.2734,
-          -4.3863
+          8.7774,
+          -3.8319
         ],
-        "angle": 0.53871,
+        "angle": 0.57258,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
@@ -1091,165 +1091,695 @@
     "poses": [
       {
         "hand": [
-          10.8576,
-          -1.2287
+          13.1738,
+          -5.6655
         ],
-        "angle": 0.55,
+        "angle": 0.42,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.8576,
-          -1.2287
+          12.9745,
+          -5.5583
         ],
-        "angle": 0.55,
+        "angle": 0.42533,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.8574,
-          -1.229
+          12.4068,
+          -5.2531
         ],
-        "angle": 0.55,
+        "angle": 0.4405,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.6352,
-          -1.6147
+          11.5563,
+          -4.7968
         ],
-        "angle": 0.55,
+        "angle": 0.46321,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.3328,
-          -2.1596
+          10.5519,
+          -4.2591
         ],
-        "angle": 0.55,
+        "angle": 0.49,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.3091,
-          -2.1737
+          9.5462,
+          -3.722
         ],
-        "angle": 0.55,
+        "angle": 0.51679,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.4996,
-          -1.7959
+          8.6927,
+          -3.2673
         ],
-        "angle": 0.55,
+        "angle": 0.5395,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.2066,
-          -2.1735
+          8.1219,
+          -2.9638
         ],
-        "angle": 0.55,
+        "angle": 0.55467,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.7692,
-          -2.6383
+          7.9213,
+          -2.8573
         ],
-        "angle": 0.55,
+        "angle": 0.56,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.4874,
-          -1.594
+          8.1218,
+          -2.9638
         ],
-        "angle": 0.55,
+        "angle": 0.55467,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.4528,
-          -2.8383
+          8.6925,
+          -3.2675
         ],
-        "angle": 0.55,
+        "angle": 0.5395,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          8.869,
-          -3.7977
+          9.5461,
+          -3.7222
         ],
-        "angle": 0.55,
+        "angle": 0.51679,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.2479,
-          -3.3442
+          10.5519,
+          -4.2591
         ],
-        "angle": 0.55,
+        "angle": 0.49,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          9.4318,
-          -3.3812
+          11.5563,
+          -4.7968
         ],
-        "angle": 0.55,
+        "angle": 0.46321,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.2619,
-          -2.1651
+          12.4068,
+          -5.2531
         ],
-        "angle": 0.55,
+        "angle": 0.4405,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       },
       {
         "hand": [
-          10.7539,
-          -1.3954
+          12.9745,
+          -5.5583
         ],
-        "angle": 0.55,
+        "angle": 0.42533,
         "weapon": "sword",
         "weapon_scale": 1.0,
         "weapon_visible": true
       }
     ],
-    "stride_px": 64.4
+    "stride_px": 71.4
+  },
+  "IdleUnarmed": {
+    "count": 8,
+    "fps": 4.0,
+    "loop": true,
+    "poses": [
+      {
+        "hand": [
+          -11.5931,
+          -3.5377
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -12.3773,
+          -3.5599
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -5.6325,
+          -2.7937
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -0.9127,
+          -2.5451
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -11.6538,
+          -3.8903
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -8.2509,
+          -5.8189
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -12.8071,
+          -4.1657
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -11.3876,
+          -3.5118
+        ],
+        "angle": 0.55,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      }
+    ]
+  },
+  "WalkUnarmed": {
+    "count": 16,
+    "fps": 24.0,
+    "loop": true,
+    "poses": [
+      {
+        "hand": [
+          -2.354,
+          -1.4947
+        ],
+        "angle": 0.5,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          0.3625,
+          -3.1127
+        ],
+        "angle": 0.45408,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          2.9644,
+          -4.178
+        ],
+        "angle": 0.41515,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          4.8604,
+          -4.3428
+        ],
+        "angle": 0.38913,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          4.6405,
+          -3.5682
+        ],
+        "angle": 0.38,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          2.4488,
+          -2.7144
+        ],
+        "angle": 0.38913,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -0.4179,
+          -1.0894
+        ],
+        "angle": 0.41515,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -3.7417,
+          -0.4623
+        ],
+        "angle": 0.45408,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -7.0924,
+          -0.7475
+        ],
+        "angle": 0.5,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -9.8468,
+          -1.4644
+        ],
+        "angle": 0.54592,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -11.5539,
+          -1.9667
+        ],
+        "angle": 0.58485,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -12.4217,
+          -1.8456
+        ],
+        "angle": 0.61087,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -12.3777,
+          -0.4191
+        ],
+        "angle": 0.62,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -11.0583,
+          0.5004
+        ],
+        "angle": 0.61087,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -8.5423,
+          0.7915
+        ],
+        "angle": 0.58485,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -5.3095,
+          -0.0395
+        ],
+        "angle": 0.54592,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      }
+    ],
+    "stride_px": 54.5
+  },
+  "RunUnarmed": {
+    "count": 16,
+    "fps": 24.0,
+    "loop": true,
+    "poses": [
+      {
+        "hand": [
+          14.6286,
+          -10.3257
+        ],
+        "angle": 0.65,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          13.7934,
+          -10.0752
+        ],
+        "angle": 0.65761,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          11.4151,
+          -9.3617
+        ],
+        "angle": 0.67929,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          7.8557,
+          -8.2938
+        ],
+        "angle": 0.71173,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          3.6571,
+          -7.0343
+        ],
+        "angle": 0.75,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -0.5415,
+          -5.7747
+        ],
+        "angle": 0.78827,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -4.1008,
+          -4.7069
+        ],
+        "angle": 0.82071,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -6.4791,
+          -3.9934
+        ],
+        "angle": 0.84239,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -7.3143,
+          -3.7429
+        ],
+        "angle": 0.85,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -6.4791,
+          -3.9934
+        ],
+        "angle": 0.84239,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -4.1009,
+          -4.7069
+        ],
+        "angle": 0.82071,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -0.5415,
+          -5.7747
+        ],
+        "angle": 0.78827,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          3.6571,
+          -7.0343
+        ],
+        "angle": 0.75,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          7.8557,
+          -8.2938
+        ],
+        "angle": 0.71173,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          11.4151,
+          -9.3617
+        ],
+        "angle": 0.67929,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          13.7934,
+          -10.0752
+        ],
+        "angle": 0.65761,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      }
+    ],
+    "stride_px": 71.4
+  },
+  "JumpUnarmed": {
+    "count": 10,
+    "fps": 24.0,
+    "loop": false,
+    "poses": [
+      {
+        "hand": [
+          -8.6684,
+          4.6276
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -7.5466,
+          1.6457
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -5.1422,
+          -27.6149
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -14.6662,
+          -24.8773
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -18.8384,
+          -10.4496
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -16.741,
+          -14.3752
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -10.3201,
+          -9.5584
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -8.6715,
+          5.1836
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -7.1176,
+          7.0326
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      },
+      {
+        "hand": [
+          -6.8281,
+          3.4681
+        ],
+        "angle": -0.2,
+        "weapon": "sword",
+        "weapon_scale": 1.0,
+        "weapon_visible": false
+      }
+    ]
   }
 }

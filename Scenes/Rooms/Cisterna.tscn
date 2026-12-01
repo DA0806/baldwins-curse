@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/player.tscn" id="1_r"]
+[ext_resource type="PackedScene" path="res://Scenes/InventoryHUD.tscn" id="2_r"]
+[ext_resource type="Script" path="res://Scripts/Room.gd" id="3_r"]
+[ext_resource type="AudioStream" path="res://Audio/amb_cripta.wav" id="4_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/bg_far.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/bg_mid.png" id="6_r"]
+[ext_resource type="Script" path="res://Scripts/Rooms/BlockGeometry.gd" id="7_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/floor_fill.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/floor_top.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/niche_skulls.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/chain.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/candles.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/coffin.png" id="13_r"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/RangedEnemy.tscn" id="17_r"]
+[ext_resource type="Texture2D" path="res://Sprites/Enemies/acolito.png" id="18_r"]
+
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/platform.png" id="platform"]
+
+[sub_resource type="RectangleShape2D" id="Shape_kill"]
+size = Vector2(1600, 60)
+
+
+[node name="Cisterna" type="Node2D"]
+script = ExtResource("3_r")
+room_id = "cisterna"
+ambience = ExtResource("4_r")
+room_rect = Rect2i(0, 0, 1080, 360)
+
+[node name="Far" type="Parallax2D" parent="."]
+z_index = -20
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Far"]
+texture = ExtResource("5_r")
+centered = false
+modulate = Color(0.62, 0.82, 0.93, 1)
+
+[node name="Mid" type="Parallax2D" parent="."]
+z_index = -15
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+texture = ExtResource("6_r")
+centered = false
+modulate = Color(0.62, 0.82, 0.93, 1)
+
+[node name="Geometry" type="StaticBody2D" parent="."]
+script = ExtResource("7_r")
+blocks = Array[Rect2]([Rect2(-32, 256, 342, 104), Rect2(388, 256, 254, 104), Rect2(722, 256, 390, 104), Rect2(-32, 0, 32, 256), Rect2(1080, 0, 32, 256)])
+fill_texture = ExtResource("8_r")
+top_texture = ExtResource("9_r")
+
+[node name="Platforms" type="StaticBody2D" parent="."]
+script = ExtResource("7_r")
+buttress_floor = 256.0
+blocks = Array[Rect2]([Rect2(275, 220, 84, 16), Rect2(350, 184, 76, 16), Rect2(611, 218, 88, 16), Rect2(688, 183, 92, 16)])
+fill_texture = ExtResource("8_r")
+top_texture = ExtResource("platform")
+
+[node name="Props" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Reliquary" type="Sprite2D" parent="Props"]
+position = Vector2(218, 240)
+texture = ExtResource("13_r")
+
+[node name="Chains" type="Sprite2D" parent="Props"]
+position = Vector2(510, 32)
+texture = ExtResource("11_r")
+
+[node name="Candles" type="Sprite2D" parent="Props"]
+position = Vector2(934, 247)
+texture = ExtResource("12_r")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(130, 224)
+
+[node name="KillZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+position = Vector2(640, 450)
+shape = SubResource("Shape_kill")
+
+[node name="Acolyte" parent="." instance=ExtResource("17_r")]
+position = Vector2(853, 232)
+
+[node name="Art" type="Sprite2D" parent="Acolyte"]
+z_index = 1
+texture = ExtResource("18_r")
+hframes = 30
+offset = Vector2(0, -24)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_r")]
+position = Vector2(48, 224)
+
+[node name="InventoryHUD" parent="." instance=ExtResource("2_r")]

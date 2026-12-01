@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MaskData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Classes/MaskData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Masks/Mask_Penitent.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/World/mask_penitent.png" id="3_world"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mask_molten_crown"
+name = "Corona de Espinas Fundida"
+icon = ExtResource("2_icon")
+world_texture = ExtResource("3_world")
+item_type = 1
+effect = 2
+passive_stat_multiplier = 1.18
+received_damage_scale = 1.15
+combo_effect_id = ""
+swap_cooldown = 0.2
+description = "+18 % daño de arma · +15 % daño recibido · cambio ágil (0,20 s)"

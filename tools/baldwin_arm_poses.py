@@ -16,7 +16,16 @@ def arm_pose(family, phase, progress):
             'lean':20.0 if heavy else 12.0,'lower':.12 if heavy else .02}
     follow={**guard,'hand':(.31,.84,.32),'angle':-.5,'lean':14.0 if heavy else 8.0,
             'lower':.08 if heavy else .01}
-    keys={'Startup':[(0,guard),(.7,raised),(1,ready)],
+    if not heavy:
+        raised={**guard,'hand':(.02,1.32,.36),'other':(-.05,1.13,.30),
+                'angle':1.45,'lean':-9.0,'lower':.045}
+        ready={**guard,'hand':(.18,1.05,.36),'other':(.04,1.10,.30),
+               'angle':.40,'lean':4.0,'lower':.06}
+        impact={**guard,'hand':(.38,.86,.36),'other':(.14,1.00,.30),
+                'angle':-.28,'lean':22.0,'lower':.10}
+        follow={**guard,'hand':(.35,.80,.36),'other':(.12,.97,.30),
+                'angle':-.65,'lean':18.0,'lower':.08}
+    keys={'Startup':[(0,guard),(.65,raised),(1,ready)],
           'Active':[(0,ready),(1,impact)],
           'Recovery':[(0,impact),(.35,follow),(1,guard)]}[phase]
     t=max(0,min(1,progress))

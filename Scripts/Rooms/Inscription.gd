@@ -44,7 +44,17 @@ func is_showing() -> bool:
 
 func _show(body: Node2D, value: bool) -> void:
 	if body.is_in_group("player"):
-		_label.visible = value
+		if not value or not RunSession.of(self).expedition:
+			_label.visible = value
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_echo() or not event.is_action_pressed("interact") or not RunSession.of(self).expedition:
+		return
+	for body in get_overlapping_bodies():
+		if body.is_in_group("player"):
+			_label.visible = not _label.visible
+			get_viewport().set_input_as_handled()
+			return
 
 func _draw() -> void:
 	if ResourceLoader.exists(ART):

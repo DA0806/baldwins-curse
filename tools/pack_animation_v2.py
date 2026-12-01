@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pack fixed-cell body renders and export shared pose contracts for Godot."""
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -20,9 +21,14 @@ def write_data(name,data):
 
 
 # Downsample once, retaining the frame and hand anchor rather than cropping each pose.
-def pack():
+def pack(actor_only=None):
     palette,_=old.material_palette();manifest=[];player={};enemies={};previews=[]
+    if actor_only and (ART/'pack_manifest.json').exists():
+        previous=json.loads((ART/'pack_manifest.json').read_text())['sheets']
+        manifest=[row for row in previous if not row['file'].startswith('Sprites/Characters/Baldwin/')]
+
     for actor,(w,h,rx,ry) in CELLS.items():
+        if actor_only and actor!=actor_only:continue
         clips=json.loads((ART/f'{actor}_poses.json').read_text());frames=[];ranges={};poses=[];start=0
         for clip,info in clips.items():
             clipframes=[]
@@ -46,7 +52,8 @@ def pack():
             save_sheet(target,frames,w,h,manifest,columns=8 if actor=='abad' else None)
             enemies[actor]={'cell':[w,h],'root':[rx,ry],'clips':ranges,'poses':poses}
             if actor=='abad':enemies[actor].update({'columns':8,'rows':11})
-    write_data('BaldwinPoseData',player);write_data('EnemyPoseData',enemies)
+    if player:write_data('BaldwinPoseData',player)
+    if enemies:write_data('EnemyPoseData',enemies)
     (ART/'pack_manifest.json').write_text(json.dumps({'sheets':manifest,'frames':sum(v['frames'] for v in manifest),'source_scale':4},indent=2)+'\n')
     preview(previews)
     print(f'Packed {len(manifest)} body sheets / {sum(v["frames"] for v in manifest)} frames')
@@ -63,7 +70,7 @@ def save_sheet(path,frames,w,h,manifest,columns=None):
 # Create looping motion previews from actual body frames, without synthesizing in-betweens.
 def preview(items):
     out=ROOT/'docs/animation_v2';out.mkdir(parents=True,exist_ok=True)
-    chosen=[row for row in items if row[0]=='baldwin' and row[1] in ('Idle','Walk','Dash','AttackSwordActive','AttackMaceActive')]
+    chosen=[row for row in items if row[0]=='baldwin' and row[1] in ('Idle','Walk','Run','Jump','IdleUnarmed','WalkUnarmed','RunUnarmed','JumpUnarmed','Dash','AttackSwordActive','AttackMaceActive')]
     for actor,clip,frames,poses in chosen:
         sequence=[]
         for frame in frames:
@@ -76,4 +83,6 @@ def preview(items):
     old.gallery(rows,ART/'gallery.png')
 
 
-if __name__=='__main__':pack()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--actor',choices=['baldwin'])
+    pack(parser.parse_args().actor)

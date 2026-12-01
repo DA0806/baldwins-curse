@@ -31,21 +31,22 @@ func _ready() -> void:
 	status.name = "SaveStatus"
 
 	save = SaveGame.load_game()
-	status.text = save.message()
+	status.text = save.message() if save.exists() else ""
 
 	menu = MenuPanel.new()
 	menu.cancellable = false
 	menu.position.y = 30
 	add_child(menu)
-	continue_button = menu.add_button("Continuar", _on_continue)
+	var main_game := menu.add_button("Nueva expedición", session.start_expedition)
+	continue_button = menu.add_button("Continuar campaña", _on_continue)
 	continue_button.disabled = not save.can_continue()
-	var new_game := menu.add_button("Nueva partida", _on_new_game)
+	menu.add_button("Nueva campaña", _on_new_game)
 	menu.add_button("Ajustes", func(): MenuPanels.open_over(self, menu, MenuPanels.settings()))
 	menu.add_button("Controles", func(): MenuPanels.open_over(self, menu, MenuPanels.controls()))
 	menu.add_button("Créditos", func(): MenuPanels.open_over(self, menu, MenuPanels.credits()))
 	menu.add_button("Salir", func(): get_tree().quit())
-	# Foco inicial: Continuar si se puede; si no, Nueva partida.
-	menu._first_focus = continue_button if save.can_continue() else new_game
+	# La expedición es el flujo principal; las partidas antiguas siguen accesibles.
+	menu._first_focus = main_game
 	if ResourceLoader.exists(AMBIENCE):
 		session.set_ambience(load(AMBIENCE))
 

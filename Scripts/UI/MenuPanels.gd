@@ -74,6 +74,8 @@ static func _add_volume(panel: MenuPanel, key: String) -> void:
 static func controls() -> MenuPanel:
 	var panel := MenuPanel.new()
 	panel.add_title("Controles")
+	panel.add_text("M · Mapa     J · Misiones     I · Inventario")
+	panel.add_text("H · Mirra     G · Soltar arma")
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 16)

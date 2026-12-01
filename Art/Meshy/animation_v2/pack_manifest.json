@@ -1,13 +1,49 @@
 {
   "sheets": [
     {
+      "file": "Sprites/Enemies/custodio.png",
+      "cell": [
+        128,
+        96
+      ],
+      "frames": 36,
+      "sha256": "c5441a1a26f097acbda6ac120de30f2c83b3b3b308ce28a12eef744b00e734c7"
+    },
+    {
+      "file": "Sprites/Enemies/custodio_sellado.png",
+      "cell": [
+        128,
+        96
+      ],
+      "frames": 36,
+      "sha256": "53ca64ac7cf841bd48bf37aaf08606bbc3b06311d9cbfe221a6c1a12c6a33bef"
+    },
+    {
+      "file": "Sprites/Enemies/acolito.png",
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 30,
+      "sha256": "8d94b46976544fea58f8324da4ce050b14ce06524de37d467f7ef355155860c2"
+    },
+    {
+      "file": "Sprites/Bosses/abad.png",
+      "cell": [
+        256,
+        160
+      ],
+      "frames": 88,
+      "sha256": "20500a61103b8110c58fad6282cb957e57b2cd6d536cc5e52eee85eb59e6ae60"
+    },
+    {
       "file": "Sprites/Characters/Baldwin/Idle.png",
       "cell": [
         128,
         128
       ],
       "frames": 8,
-      "sha256": "dbe2d52670e63c02d3bc46c482829c027034b9cfe3cdc4bc4067531b74a18b72"
+      "sha256": "35a7a8cf869a59df05995a45d8b975e499476b53a35af865a7d43d1ee47052c2"
     },
     {
       "file": "Sprites/Characters/Baldwin/Walk.png",
@@ -16,7 +52,7 @@
         128
       ],
       "frames": 16,
-      "sha256": "8dc30e663f9d7a16fc227d624aaf0989f4638001b42e02e70bd62b8473c068d0"
+      "sha256": "b847d6426fbef4b0f9fe3e4f17dda334dc24dde18b5753c7a7d7af2bdf9fd623"
     },
     {
       "file": "Sprites/Characters/Baldwin/Jump.png",
@@ -25,7 +61,7 @@
         128
       ],
       "frames": 10,
-      "sha256": "cc54a70a524927233a550f4355bd2b1534fddda4a2943572005dadafa97d2f74"
+      "sha256": "597e6af27c02765d1b52c9844b4ec2a4a9af4c8e00058633c1fce2dc2ecf40d3"
     },
     {
       "file": "Sprites/Characters/Baldwin/Hurt.png",
@@ -61,7 +97,7 @@
         128
       ],
       "frames": 6,
-      "sha256": "9da9d866d9c6028a77755280522155ddd22a97757d06ee7073886444f60d6a26"
+      "sha256": "9de60f3a1b2764475f3f2f3be20a5003cad4d64ea9fa4fb688b5f525c92cb346"
     },
     {
       "file": "Sprites/Characters/Baldwin/AttackSwordActive.png",
@@ -70,7 +106,7 @@
         128
       ],
       "frames": 4,
-      "sha256": "a391409d90e60c9dc1ab1c70baac972386b9db1d50a779d87f01f25faf41ebbe"
+      "sha256": "b38cc8002f58a2e73ea8b04ef9b72044305d4e836f9986983c928e51e328e76e"
     },
     {
       "file": "Sprites/Characters/Baldwin/AttackSwordRecovery.png",
@@ -79,7 +115,7 @@
         128
       ],
       "frames": 6,
-      "sha256": "3a33ad05ad61419b5c73ea7d9e6ce5357b572fb540b5448680c147347585fd14"
+      "sha256": "b4ed35348b29137758261bb73879f0928d0715be2c6452cf12f06776a8db7d8e"
     },
     {
       "file": "Sprites/Characters/Baldwin/AttackMaceStartup.png",
@@ -115,45 +151,45 @@
         128
       ],
       "frames": 16,
-      "sha256": "35b20b027cc7e28d8ec7c52aed8a3ffcff6a775b40c81741b2739676ce6306e8"
+      "sha256": "154bcc5af518796b2b4157e058136484855132486730148b4aa98ab4e2059d17"
     },
     {
-      "file": "Sprites/Enemies/custodio.png",
+      "file": "Sprites/Characters/Baldwin/IdleUnarmed.png",
       "cell": [
         128,
-        96
+        128
       ],
-      "frames": 36,
-      "sha256": "c5441a1a26f097acbda6ac120de30f2c83b3b3b308ce28a12eef744b00e734c7"
+      "frames": 8,
+      "sha256": "f2857a7046a424367084ade440cc9afed66ac44ba6552988a3886e703ba18aba"
     },
     {
-      "file": "Sprites/Enemies/custodio_sellado.png",
+      "file": "Sprites/Characters/Baldwin/WalkUnarmed.png",
       "cell": [
         128,
-        96
+        128
       ],
-      "frames": 36,
-      "sha256": "53ca64ac7cf841bd48bf37aaf08606bbc3b06311d9cbfe221a6c1a12c6a33bef"
+      "frames": 16,
+      "sha256": "506f6ccbde255a610aa526d61878ea9b6cc75999262ec31e57458eff1b115050"
     },
     {
-      "file": "Sprites/Enemies/acolito.png",
+      "file": "Sprites/Characters/Baldwin/RunUnarmed.png",
       "cell": [
-        96,
-        96
+        128,
+        128
       ],
-      "frames": 30,
-      "sha256": "8d94b46976544fea58f8324da4ce050b14ce06524de37d467f7ef355155860c2"
+      "frames": 16,
+      "sha256": "583126997747f511ebd9d0de3535d8f358406ab13a50b84c87884f4f584c64d8"
     },
     {
-      "file": "Sprites/Bosses/abad.png",
+      "file": "Sprites/Characters/Baldwin/JumpUnarmed.png",
       "cell": [
-        256,
-        160
+        128,
+        128
       ],
-      "frames": 88,
-      "sha256": "20500a61103b8110c58fad6282cb957e57b2cd6d536cc5e52eee85eb59e6ae60"
+      "frames": 10,
+      "sha256": "49a40e8c759051f25cabcd0a04ead2a7a9d4f55dafb8858951158b1f57d4ac08"
     }
   ],
-  "frames": 306,
+  "frames": 356,
   "source_scale": 4
 }

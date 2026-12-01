@@ -18,11 +18,22 @@ func _ready() -> void:
 	add_child(menu)
 	menu.add_title("Pausa")
 	menu.add_button("Reanudar", session.resume_game)
-	var checkpoint := menu.add_button("Volver al último brasero", session.restart_from_checkpoint)
+	var checkpoint: Button
+	if session.expedition:
+		checkpoint = menu.add_button("Reiniciar expedición", func():
+			var confirmation := MenuPanels.confirm("¿Reiniciar expedición?",
+				"Volverás al Atrio y perderás el equipo y el progreso de este intento.",
+				"Sí, reiniciar", session.restart_from_checkpoint)
+			MenuPanels.open_over(self, menu, confirmation)
+		)
+	else:
+		checkpoint = menu.add_button("Volver al último brasero", session.restart_from_checkpoint)
 	checkpoint.disabled = session.checkpoint.is_empty()
 	menu.add_button("Ajustes", func(): MenuPanels.open_over(self, menu, MenuPanels.settings()))
 	menu.add_button("Controles", func(): MenuPanels.open_over(self, menu, MenuPanels.controls()))
 	menu.add_button("Volver al título", session.go_to_title)
-	menu.add_text("El progreso se guarda al encender cada brasero.", 9, MenuPanel.MUTED)
+	var run_hint := "Si mueres o reinicias, pierdes el progreso del intento." if session.expedition \
+		else "El progreso se guarda al encender cada brasero."
+	menu.add_text(run_hint, 9, MenuPanel.MUTED)
 	# Esc en el menú principal de la pausa reanuda.
 	menu.closed.connect(session.resume_game)
