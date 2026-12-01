@@ -301,6 +301,8 @@ func _add_door(caption: String, target: String, spawn: String, x: float, sealed_
 	arch.modulate = Color("92aaba") if sealed_style else Color("bfaa8f")
 	arch.z_index = -1
 	door.add_child(arch)
+	if target == "cisterna":
+		door.add_child(preload("res://Scenes/Rooms/CisternaSeal.tscn").instantiate())
 	add_child(door)
 	_register_door(door, caption)
 
@@ -336,6 +338,9 @@ func _process(delta: float) -> void:
 	for door in passage_doors:
 		var glyph := door.get_node("Glyph") as Label
 		var locked: bool = not door.expedition_block_reason(room_id, masks).is_empty()
+		var seal := door.get_node_or_null("CisternaSeal") as Node2D
+		if seal:
+			seal.visible = locked
 		var nearby := _near_passage(door)
 		if nearby:
 			glyph.text = "[%s] ◆" % InputHints.key_text(&"interact") if locked else "[%s]" % InputHints.key_text(&"interact")
