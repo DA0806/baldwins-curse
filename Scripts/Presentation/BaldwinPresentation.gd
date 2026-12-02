@@ -56,6 +56,7 @@ func setup(sprite: AnimatedSprite2D, bag: PlayerInventory, data: Dictionary) -> 
 	body.frame_changed.connect(sync_pose)
 	body.animation_changed.connect(sync_pose)
 	inventory.weapon_swapped.connect(_on_weapon_swapped)
+	inventory.swap_slot_changed.connect(_on_slot_selected)
 	refresh_inventory()
 
 # Follow damage tint and the body's frame without introducing a second animation clock.
@@ -72,11 +73,20 @@ func refresh_inventory() -> void:
 			if weapon:
 				displayed_weapon = weapon
 				break
+	if body and String(body.animation).trim_suffix("Unarmed") in ["Idle", "Walk", "Run", "Jump"]:
+		var base_clip := StringName(String(body.animation).trim_suffix("Unarmed"))
+		if body.animation != actor_clip_name(base_clip):
+			play_actor(base_clip)
 	sync_pose()
 
 # Defer visual inventory changes until an accepted attack completes or is interrupted.
 func _on_weapon_swapped(_slot: int, _new_weapon: WeaponData, _old_weapon: WeaponData) -> void:
 	refresh_inventory()
+
+func _on_slot_selected(slot: int) -> void:
+	if not _locked_weapon:
+		displayed_weapon = inventory.get_weapon(slot)
+		refresh_inventory()
 
 # Snapshot gesture, texture and facing before MeleeAttack emits its synchronous startup signal.
 func begin_attack(weapon: WeaponData, facing: int) -> void:
@@ -112,10 +122,37 @@ func end_attack() -> void:
 	_locked_texture = null
 	refresh_inventory()
 
+# Choose an authored free-arm variant only when no carried equipment is displayed.
+func actor_clip_name(clip: StringName) -> StringName:
+	if not displayed_weapon and not _locked_weapon and clip in [&"Idle", &"Walk", &"Run", &"Jump"]:
+		var unarmed := StringName(String(clip) + "Unarmed")
+		if body and body.sprite_frames.has_animation(unarmed):
+			return unarmed
+	return clip
+
+# Sample takeoff, apex and descent from physics; long falls never hold a landing pose early.
+func pose_airborne(vertical_speed: float, launch_speed: float, terminal_speed: float) -> void:
+	var clip := actor_clip_name(&"Jump")
+	if body.animation != clip:
+		play_actor(&"Jump")
+	var index: int
+	if vertical_speed < -30.0:
+		var rise := 1.0 - clampf((-vertical_speed - 30.0) / maxf(absf(launch_speed) - 30.0, 1.0), 0.0, 1.0)
+		index = mini(3, floori(rise * 4.0))
+	elif vertical_speed <= 50.0:
+		index = 4 if vertical_speed < 0.0 else 5
+	else:
+		var fall := clampf((vertical_speed - 50.0) / maxf(terminal_speed - 50.0, 1.0), 0.0, 1.0)
+		index = mini(9, 6 + floori(fall * 4.0))
+	body.speed_scale = 0.0
+	body.set_frame_and_progress(mini(index, body.sprite_frames.get_frame_count(clip) - 1), 0.0)
+	sync_pose()
+
 # Play body animation at its own cadence or fit a phase's frames to the combat duration.
 func play_actor(clip: StringName, duration := 0.0) -> void:
 	if not body or pose_data.is_empty():
 		return
+	clip = actor_clip_name(clip)
 	if not body.sprite_frames.has_animation(clip):
 		push_error("Baldwin body clip is not installed: %s" % clip)
 		return

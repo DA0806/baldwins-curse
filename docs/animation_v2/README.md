@@ -60,3 +60,7 @@ La preparación de la maza sitúa el agarre por delante del torso, en el plano c
 La corrección inicial de preparación no cubría golpe y recuperación. Se sustituyó la base con giro de torso por una orientación legible durante las tres fases de espada y maza. `tools/baldwin_arm_poses.py` define las trayectorias completas de ambas manos y del codo cercano a cámara; sus uniones entre fases y el regreso a guardia son continuos. Se volvió a renderizar cada fase y a revisar las secuencias completas, no sólo la primera pose. La mano de agarre gira con el mango y el anclaje del equipo se exporta desde el centro de la palma, evitando dedos que cuelgan bajo el arma. El mismo plano de manos/codos y el agarre se conservan en reposo, locomoción, salto, reacción y dash. Los tiempos de daño y la independencia del arma no cambian.
 
 [Todos los cuadros de la maza](MaceAllFrames.png) · [Ciclo completo corregido](MaceFullGrip.gif).
+
+## Carrera de Baldwin
+
+Las variantes con arma y desarmada comparten un ciclo de apoyo con retorno bajo del talón. Las botas giran desde el apoyo inicial al despegue. La versión desarmada mueve ambos brazos con los codos flexionados; armada lleva el agarre más estable. La distancia del ciclo sale del desplazamiento de la bota durante el apoyo. Las muestras [con espada](Run.gif) y [sin arma](RunUnarmed.gif) usan el ritmo de carrera del juego a velocidad máxima.

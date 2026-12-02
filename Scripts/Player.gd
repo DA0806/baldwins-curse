@@ -228,6 +228,7 @@ func update_animation_state() -> void:
 	
 	if not is_on_floor():
 		change_state(State.JUMP)
+		presentation.pose_airborne(velocity.y, jump_velocity, max_fall_speed)
 	elif abs(velocity.x) > 5.0:
 		change_state(State.WALK)
 	else:
@@ -238,7 +239,7 @@ func update_animation_state() -> void:
 # Change gait without restarting an unchanged clip; cadence follows actual movement.
 func _update_locomotion_visual() -> void:
 	var running := absf(velocity.x) >= 90.0 and sprite.sprite_frames.has_animation(&"Run")
-	var clip: StringName = &"Run" if running else &"Walk"
+	var clip: StringName = presentation.actor_clip_name(&"Run" if running else &"Walk")
 	if sprite.animation != clip:
 		presentation.play_actor(clip)
 	var entry: Dictionary = presentation.pose_data.get(String(clip), {})
@@ -338,7 +339,7 @@ func try_interact() -> int:
 	if not target:
 		return PlayerInventory.PickupStatus.REJECTED
 	var status: int = target.pick_up()
-	if status != PlayerInventory.PickupStatus.REJECTED:
+	if status in [PlayerInventory.PickupStatus.STORED, PlayerInventory.PickupStatus.SWAPPED]:
 		SoundBank.play(self, &"pickup")
 	return status
 

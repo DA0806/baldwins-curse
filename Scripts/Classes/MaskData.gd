@@ -12,6 +12,8 @@ enum Effect {
 
 @export var effect: Effect = Effect.NONE
 @export var passive_stat_multiplier: float = 1.15
+## Coste adicional de máscaras ofensivas; 1.0 conserva las máscaras originales.
+@export var received_damage_scale: float = 1.0
 ## Texto breve para el HUD y el aviso del pickup.
 @export var description: String = ""
 @export var combo_effect_id: String = "bleed" # Ej: Sangrado, Fuego, Parrying (sin uso todavía)
@@ -21,7 +23,7 @@ func _init() -> void:
 	item_type = ItemType.MASK
 
 func damage_taken_multiplier() -> float:
-	return passive_stat_multiplier if effect == Effect.DAMAGE_TAKEN else 1.0
+	return (passive_stat_multiplier if effect == Effect.DAMAGE_TAKEN else 1.0) * received_damage_scale
 
 func weapon_damage_multiplier() -> float:
 	return passive_stat_multiplier if effect == Effect.WEAPON_DAMAGE else 1.0

@@ -1,0 +1,147 @@
+{
+  "method": "Local Blender mesh geometry, PBR surface materials, orthographic EEVEE render; no paid generation",
+  "paid_generations": 0,
+  "source": "tools/render_relic_items.py",
+  "equipment_grips": {
+    "vigil_blade": [
+      8,
+      16
+    ],
+    "crusader_axe": [
+      8,
+      16
+    ]
+  },
+  "files": {
+    "Sprites/Equipment/vigil_blade.png": {
+      "size": [
+        64,
+        32
+      ],
+      "bbox": [
+        2,
+        11,
+        37,
+        23
+      ],
+      "sha256": "9f1bd7c7f284af8dbbd8878926c13a486047d20b712068c740d1c45f8eb9d13e"
+    },
+    "Sprites/Items/Weapons/Vigil_Blade.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bbox": [
+        8,
+        8,
+        56,
+        56
+      ],
+      "sha256": "8b5250f98005cf3bcf8ca3617860c7aca5b9155af062fc0cf783affca215790b"
+    },
+    "Sprites/Items/World/vigil_blade.png": {
+      "size": [
+        24,
+        24
+      ],
+      "bbox": [
+        2,
+        2,
+        22,
+        22
+      ],
+      "sha256": "ccbad17d493eba4755d607b9cdad15ba1062c730934a71ee837d74bfe6e673d5"
+    },
+    "Sprites/Equipment/crusader_axe.png": {
+      "size": [
+        64,
+        32
+      ],
+      "bbox": [
+        2,
+        8,
+        46,
+        19
+      ],
+      "sha256": "1670e781bb1694fea01bbafb5e999948146bfe779e1dbed24efcb662f4c8402a"
+    },
+    "Sprites/Items/Weapons/Crusader_Axe.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bbox": [
+        13,
+        8,
+        51,
+        56
+      ],
+      "sha256": "791c5049bb8609a7b5edc7c198dde82af68502e8918e1af789d2ada4d785a823"
+    },
+    "Sprites/Items/World/crusader_axe.png": {
+      "size": [
+        28,
+        28
+      ],
+      "bbox": [
+        4,
+        2,
+        23,
+        26
+      ],
+      "sha256": "31e9959f56d95584a278c62e7ad7b4315c1720dbdd82685ce9576ebfd3f3c474"
+    },
+    "Sprites/Items/Masks/Mask_Pilgrim.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bbox": [
+        11,
+        6,
+        52,
+        58
+      ],
+      "sha256": "058412ae054fbf996cfe7472ce6fb0ac7c22867e376fda7e5738487b7e4dcf08"
+    },
+    "Sprites/Items/World/mask_pilgrim.png": {
+      "size": [
+        20,
+        24
+      ],
+      "bbox": [
+        1,
+        1,
+        18,
+        23
+      ],
+      "sha256": "2ebbc751e56d8104f5b2f6d1eef6cf94dda4f4a87002a593c29cc4a0fae18279"
+    },
+    "Sprites/Items/Masks/Mask_Penitent.png": {
+      "size": [
+        64,
+        64
+      ],
+      "bbox": [
+        11,
+        6,
+        52,
+        58
+      ],
+      "sha256": "42cc813b1e22798236f82c9e155042d618aab6555751959483024569f8b1a483"
+    },
+    "Sprites/Items/World/mask_penitent.png": {
+      "size": [
+        20,
+        24
+      ],
+      "bbox": [
+        1,
+        1,
+        18,
+        23
+      ],
+      "sha256": "28bbc85e467e0a9fd998d2f68ba3af270f83f14125378e55ad76cd3116e7ba6c"
+    }
+  }
+}

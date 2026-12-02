@@ -27,9 +27,17 @@ const OTHER_SLOT_TINT := Color(0.5, 0.5, 0.5)
 
 var inventory_ref: PlayerInventory = null
 var health_ref: Health = null
+var weapon_summary: Label
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	weapon_summary = Label.new()
+	weapon_summary.hide()
+	weapon_summary.size_flags_vertical = Control.SIZE_SHRINK_END
+	weapon_summary.add_theme_font_size_override("font_size", 10)
+	weapon_summary.add_theme_color_override("font_color", Color("e5d6b3"))
+	weapon_summary.add_theme_constant_override("outline_size", 5)
+	$MarginContainer/HBoxContainer.add_child(weapon_summary)
 	_update_swap_slot()
 	# Busca el inventario del jugador automáticamente en la escena actual.
 	# Si el jugador aparece después, él mismo llama a setup_inventory por el grupo.
@@ -117,15 +125,25 @@ func _update_swap_slot() -> void:
 		weapon_panels[i].self_modulate = SWAP_SLOT_TINT if is_swap else OTHER_SLOT_TINT
 		weapon_key_labels[i].text = "[%s]" % key if is_swap else key
 	mask_key_label.text = "%s/%s" % [InputHints.key_text(&"prev_mask"), InputHints.key_text(&"next_mask")]
+	_refresh_weapon_summary()
+
+func _refresh_weapon_summary() -> void:
+	var session := RunSession.of(self)
+	var weapon := inventory_ref.get_weapon(inventory_ref.active_weapon_slot) if is_instance_valid(inventory_ref) else null
+	weapon_summary.visible = session != null and session.expedition != null and weapon != null
+	if weapon_summary.visible:
+		weapon_summary.text = "%s\n%d daño · %d alcance" % [weapon.name, roundi(inventory_ref.modify_weapon_damage(weapon.base_damage)), weapon.reach]
 
 func _on_weapon_swapped(slot: int, new_weapon: WeaponData, _old_weapon: WeaponData) -> void:
 	if slot == 0:
 		_update_slot_icon(weapon_icon_0, new_weapon)
 	elif slot == 1:
 		_update_slot_icon(weapon_icon_1, new_weapon)
+	_refresh_weapon_summary()
 
 func _on_mask_changed(_new_mask: MaskData, _old_mask: MaskData) -> void:
 	_update_mask()
+	_refresh_weapon_summary()
 
 func _on_mask_list_updated() -> void:
 	_update_mask()

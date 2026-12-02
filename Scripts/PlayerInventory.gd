@@ -17,6 +17,7 @@ enum PickupStatus {
 	REJECTED, ## Nada cambió (objeto nulo o de un tipo sin manejador).
 	STORED,   ## Entró en un hueco libre; el pickup desaparece.
 	SWAPPED,  ## Reemplazó a otro objeto, que queda en el suelo.
+	PENDING, ## Espera que el jugador elija qué pieza reemplazar.
 }
 
 class PickupOutcome:
@@ -151,12 +152,12 @@ func equip_or_swap_weapon(new_weapon: WeaponData) -> WeaponData:
 	return equip_weapon(slot, new_weapon)
 
 ## Punto único de entrada para recoger un objeto del mundo.
-func pick_up_item(item: ItemData) -> PickupOutcome:
+func pick_up_item(item: ItemData, replacement := -1) -> PickupOutcome:
 	var outcome := PickupOutcome.new()
 	if item is WeaponData:
-		outcome.dropped = equip_or_swap_weapon(item as WeaponData)
+		outcome.dropped = equip_weapon(replacement, item as WeaponData) if replacement >= 0 else equip_or_swap_weapon(item as WeaponData)
 	elif item is MaskData:
-		outcome.dropped = add_or_swap_mask(item as MaskData)
+		outcome.dropped = add_or_swap_mask(item as MaskData, replacement)
 	else:
 		return outcome
 	outcome.status = PickupStatus.SWAPPED if outcome.dropped else PickupStatus.STORED
@@ -208,7 +209,7 @@ func cycle_mask(direction: int = 1) -> MaskData:
 	return new_mask
 
 ## Añade una máscara al cinto o reemplaza la activa si está lleno el límite
-func add_or_swap_mask(new_mask: MaskData) -> MaskData:
+func add_or_swap_mask(new_mask: MaskData, replacement := -1) -> MaskData:
 	if not new_mask:
 		return null
 	var dropped_mask: MaskData = null
@@ -221,9 +222,11 @@ func add_or_swap_mask(new_mask: MaskData) -> MaskData:
 			mask_changed.emit(new_mask, null)
 	else:
 		# Intercambia con la máscara actualmente activa
-		dropped_mask = carried_masks[active_mask_index]
-		carried_masks[active_mask_index] = new_mask
-		mask_changed.emit(new_mask, dropped_mask)
+		var index := active_mask_index if replacement < 0 else clampi(replacement, 0, carried_masks.size() - 1)
+		dropped_mask = carried_masks[index]
+		carried_masks[index] = new_mask
+		if index == active_mask_index:
+			mask_changed.emit(new_mask, dropped_mask)
 
 	mask_list_updated.emit()
 	return dropped_mask

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Classes/WeaponData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Weapons/Crusader_Axe.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://Sprites/Equipment/crusader_axe.png" id="3_equipped"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/World/crusader_axe.png" id="4_world"]
+
+[resource]
+script = ExtResource("1_script")
+id = "crusader_axe"
+name = "Hacha de Cruzado"
+icon = ExtResource("2_icon")
+world_texture = ExtResource("4_world")
+equipped_texture = ExtResource("3_equipped")
+combo_animation_tag = "mace"
+base_damage = 28.0
+reach = 48.0
+startup = 0.24
+active_time = 0.1
+recovery = 0.24
+attack_cooldown = 0.6

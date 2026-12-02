@@ -16,6 +16,12 @@ func _ready() -> void:
 	var session := RunSession.of(self)
 	var seconds: int = int(session.run_time)
 	stats.text = "Tiempo %d:%02d · Reintentos %d" % [seconds / 60, seconds % 60, session.retries]
+	if session.expedition:
+		var times := PackedStringArray()
+		for index in mini(session.records.size(), 3):
+			times.append(SaveGame.format_time(session.records[index]))
+		stats.text = "Expedición completada · %s\nMejores tiempos de la sesión · %s" % [
+			SaveGame.format_time(session.run_time), " / ".join(times)]
 	prompt.text = "[%s] Volver al título" % InputHints.key_text(&"interact")
 
 func _unhandled_input(event: InputEvent) -> void:

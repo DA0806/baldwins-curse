@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Classes/WeaponData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Weapons/Vigil_Blade.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://Sprites/Equipment/vigil_blade.png" id="3_equipped"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/World/vigil_blade.png" id="4_world"]
+
+[resource]
+script = ExtResource("1_script")
+id = "vigil_blade"
+name = "Hoja de Vigilia"
+icon = ExtResource("2_icon")
+world_texture = ExtResource("4_world")
+equipped_texture = ExtResource("3_equipped")
+combo_animation_tag = "slash"
+base_damage = 16.0
+reach = 38.0
+startup = 0.12
+active_time = 0.06
+recovery = 0.12
+attack_cooldown = 0.3

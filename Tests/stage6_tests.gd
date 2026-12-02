@@ -31,6 +31,7 @@ func _run() -> void:
 	await _test_first_run_and_new_game()
 	await _test_pause()
 	await _test_title_continue_and_reopen()
+	await _test_expedition_preserves_campaign()
 	await _test_bad_files()
 	await _test_completed_and_replace()
 	await _test_settings()
@@ -89,6 +90,12 @@ func wait_scene(expected: String, previous_id: int = 0) -> Node:
 			return scene
 	return null
 
+func focus_title_option(label: String) -> void:
+	for child in current_scene.menu.box.get_children():
+		if child is Button and child.text == label:
+			child.grab_focus()
+			return
+
 func focused() -> Control:
 	return root.gui_get_focus_owner()
 
@@ -119,18 +126,32 @@ func _test_first_run_and_new_game() -> void:
 	print("\n# Primera ejecución y partida nueva")
 	change_scene_to_file("res://Scenes/UI/Title.tscn")
 	var screen := await wait_scene("TitleScreen")
-	check(screen != null and status_text(screen) == "No hay partida guardada.", "sin archivo: el título lo dice")
-	check(screen.continue_button.disabled and focused_text() == "Nueva partida", "Continuar desactivado y foco en Nueva partida")
+	check(screen != null and status_text(screen).is_empty(), "sin archivo: el título omite el aviso de guardado")
+	check(screen.continue_button.disabled and focused_text() == "Nueva expedición", "La expedición recibe el foco inicial")
 	await tap(&"ui_accept")
 	var intro := await wait_scene("Intro")
+	check(intro != null and session.expedition_requested, "Aceptar abre la introducción de la expedición")
+	await tap(&"interact")
+	await wait_scene("Atrio1")
+	check(session.expedition != null and not saved().exists(), "La ruta principal inicia sin crear guardado de campaña")
+	session.go_to_title()
+	screen = await wait_scene("TitleScreen")
+	focus_title_option("Nueva campaña")
+	await tap(&"ui_accept")
+	intro = await wait_scene("Intro")
 	check(intro != null, "Nueva partida (sin guardado previo) va directa al plano de entrada")
 	await tap(&"interact")
 	await wait_scene("Atrio1")
 	var result := saved()
 	check(result.status == SaveGame.Status.OK and result.data.checkpoint.room_id == "atrio_1", "la partida nueva queda guardada en el inicio")
 	player.inventory.from_state({"weapons": ["copper_sword", ""], "masks": ["mask_vow"]})
-	session.travel("atrio_2", "checkpoint_atrio_2", player)
-	await wait_scene("Atrio2", room.get_instance_id())
+	player.respawn_at(room.get_node("Exit").global_position + Vector2(0, 16))
+	var next_room := await wait_scene("Atrio2", room.get_instance_id())
+	check(next_room != null, "caminar por la puerta en campaña lleva al Atrio 2")
+	if next_room == null:
+		return
+	check(player.global_position.distance_to(room.get_spawn_position("from_atrio_1")) < 4.0, "la puerta usa el punto de llegada de campaña")
+	player.respawn_at(room.get_node("Spawns/checkpoint_atrio_2").global_position)
 	await ticks(4)
 	result = saved()
 	check(result.status == SaveGame.Status.OK and result.data.checkpoint.spawn_id == "checkpoint_atrio_2", "encender el brasero guarda en disco")
@@ -196,7 +217,8 @@ func _test_title_continue_and_reopen() -> void:
 	var screen := await wait_scene("TitleScreen")
 	check(screen != null and not paused, "vuelve al título sin dejar el juego en pausa")
 	check(status_text(screen).begins_with("Último brasero: Atrio del Voto"), "el título resume la partida: %s" % status_text(screen))
-	check(not screen.continue_button.disabled and focused_text() == "Continuar", "Continuar disponible y con el foco")
+	check(not screen.continue_button.disabled and focused_text() == "Nueva expedición", "Continuar disponible y la expedición conserva el foco inicial")
+	focus_title_option("Continuar campaña")
 	await tap(&"ui_accept")
 	await wait_scene("Atrio2")
 	check(player.global_position.distance_to(room.get_node("Spawns/checkpoint_atrio_2").global_position) < 4.0, "Continuar lleva al brasero guardado")
@@ -208,14 +230,33 @@ func _test_title_continue_and_reopen() -> void:
 	session.collected.clear()
 	session.retries = 0
 	screen = await title()
+	focus_title_option("Continuar campaña")
 	await tap(&"ui_accept")
 	await wait_scene("Atrio2")
 	check(session.checkpoint.get("spawn_id") == "checkpoint_atrio_2" and session.retries > 0, "tras «reabrir» se recupera el punto y los reintentos desde disco")
 	# Cargar dos veces seguidas no duplica nada.
 	screen = await title()
+	focus_title_option("Continuar campaña")
 	await tap(&"ui_accept")
 	await wait_scene("Atrio2")
 	check(player.inventory.carried_masks.size() == 1 and session.collected.size() == saved().data.checkpoint.collected.size(), "cargar dos veces seguidas no duplica objetos")
+
+func _test_expedition_preserves_campaign() -> void:
+	print("\n# Muerte en expedición con una campaña guardada")
+	var campaign := FileAccess.get_file_as_string(SaveGame.path())
+	await title()
+	await tap(&"ui_accept")
+	await wait_scene("Intro")
+	await tap(&"interact")
+	var atrium := await wait_scene("Atrio1")
+	check(atrium != null and session.expedition != null, "la expedición se puede iniciar con una campaña guardada")
+	if atrium == null or session.expedition == null:
+		return
+	session.expedition.bag.append(session.expedition.MYRRH)
+	player.health.take_damage(100000.0)
+	var restarted := await wait_scene("Atrio1", atrium.get_instance_id())
+	check(restarted != null and session.expedition.bag.is_empty(), "morir reinicia el intento y vacía la bolsa")
+	check(not campaign.is_empty() and FileAccess.get_file_as_string(SaveGame.path()) == campaign, "la muerte en expedición conserva intacto el archivo de campaña")
 
 func _test_bad_files() -> void:
 	print("\n# Archivos dañados, incompletos y de otra versión")
@@ -230,13 +271,14 @@ func _test_bad_files() -> void:
 		SaveGame.delete_all()
 		write_raw(case[0])
 		var screen := await title()
-		check(status_text(screen).contains(case[1]) and screen.continue_button.disabled and focused_text() == "Nueva partida",
+		check(status_text(screen).contains(case[1]) and screen.continue_button.disabled and focused_text() == "Nueva expedición",
 			"%s: «%s» y el menú sigue operativo" % [case[2], status_text(screen)])
 	# ID de objeto que ya no existe: se omite y se puede continuar.
 	SaveGame.delete_all()
 	write_raw(good.replace("\"mask_vow\"", "\"mask_borrada\""))
 	var screen := await title()
 	check(not screen.continue_button.disabled and status_text(screen).contains("Se omitieron objetos"), "objeto desconocido: se avisa y se puede continuar")
+	focus_title_option("Continuar campaña")
 	await tap(&"ui_accept")
 	await wait_scene("Atrio2")
 	check(player.inventory.carried_masks.is_empty() and player.inventory.get_weapon(0) != null, "se carga sin el objeto desconocido")
@@ -258,6 +300,7 @@ func _test_bad_files() -> void:
 func _test_completed_and_replace() -> void:
 	print("\n# Partida completada y sustitución de la ranura")
 	var screen := await title()
+	focus_title_option("Continuar campaña")
 	await tap(&"ui_accept") # continuar
 	await wait_scene("Atrio2")
 	var previous := room.get_instance_id()
@@ -266,11 +309,12 @@ func _test_completed_and_replace() -> void:
 	await tap(&"interact")
 	screen = await wait_scene("TitleScreen")
 	check(status_text(screen).begins_with("Partida completada") and screen.continue_button.disabled, "tras el epílogo: «%s»" % status_text(screen))
-	# Nueva partida con una partida guardada: se pide confirmación, con "No" enfocado.
+	# Nueva campaña con ranura completada: Continuar está desactivado.
+	focus_title_option("Nueva campaña")
 	await tap(&"ui_accept")
 	check(focused_text() == "No, volver", "Nueva partida con guardado pide confirmación (foco en No)")
 	await tap(&"ui_cancel")
-	check(focused_text() == "Nueva partida" and saved().completed(), "Esc cancela, vuelve el foco y la partida sigue intacta")
+	check(focused_text() == "Nueva campaña" and saved().completed(), "Esc cancela, vuelve el foco y la partida sigue intacta")
 	await tap(&"ui_accept")
 	await tap(&"ui_down")
 	await tap(&"ui_accept")
@@ -308,7 +352,7 @@ func _test_keyboard_menus() -> void:
 	print("\n# Menús con teclado")
 	var screen := await title()
 	check(not session.can_pause(), "en el título no hay pausa")
-	await tap(&"ui_down") # Nueva partida
+	focus_title_option("Nueva campaña")
 	await tap(&"ui_down") # Ajustes
 	check(focused_text() == "Ajustes", "flechas recorren el título")
 	await tap(&"ui_accept")

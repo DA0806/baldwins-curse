@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render body-only animation and evaluated hand poses for independent equipment."""
 import argparse
+import fcntl
 import importlib.util
 import json
 import math
@@ -23,7 +24,8 @@ CONFIG = {'baldwin': (128,128,32,127,64,1.75), 'custodio': (128,96,64,95,60,1.75
           'abad': (256,160,128,151,88,2.0)}
 PLAYER = {'Idle':8,'Walk':16,'Run':16,'Jump':10,'Hurt':6,'Dead':12,'Dash':12,
           'AttackSwordStartup':6,'AttackSwordActive':4,'AttackSwordRecovery':6,
-          'AttackMaceStartup':8,'AttackMaceActive':4,'AttackMaceRecovery':8}
+          'AttackMaceStartup':8,'AttackMaceActive':4,'AttackMaceRecovery':8,
+          'IdleUnarmed':8,'WalkUnarmed':16,'RunUnarmed':16,'JumpUnarmed':10}
 GUARD = {'Idle':6,'Walk':12,'Startup':6,'Active':4,'Recovery':8}
 ACOLYTE = {'Idle':8,'Tell':8,'Throw':6,'Recover':8}
 BOSS = {'Idle':8,'Advance':12,'SweepTell':8,'Sweep':6,'SweepRecover':10,
@@ -82,8 +84,47 @@ def orient_gripping_hand(rig,angle):
     return current.translation+direction*.055
 
 
+# Keep each supporting boot moving at a constant rate, with a low return
+# close to the shin instead of the source clip's exaggerated heel kick.
+RUN_CONTACT = .42
+RUN_BACK = -.40
+RUN_TRAVEL = .82
+
+def pose_run_legs(rig, phase):
+    base.lower_hips(rig, .075)
+    boots = []
+    for side, shift, depth in [('Right', 0.0, .12), ('Left', .5, -.14)]:
+        step = (phase + shift) % 1.0
+        if step < RUN_CONTACT:
+            contact = step / RUN_CONTACT
+            x = RUN_BACK + RUN_TRAVEL * (1-contact)
+            lift = 0.0
+            pitch = -27 + 13 * (1-contact)**3 - 17 * contact**4
+        else:
+            swing = (step - RUN_CONTACT) / (1-RUN_CONTACT)
+            x = RUN_BACK + RUN_TRAVEL * (swing*swing*(3-2*swing))
+            lift = .23 * math.sin(math.pi * swing)
+            pitch = -44 + 30 * swing
+        target = rig.pose.bones[side+'Leg'].constraints[-1].target
+        target.location = base.screen(x, .18 + lift, depth)
+        boots.append((side, math.radians(pitch)))
+    bpy.context.view_layer.update()
+    for side, pitch in boots:
+        foot = rig.pose.bones[side+'Foot']
+        toe = rig.pose.bones[side+'ToeBase']
+        current = rig.matrix_world @ foot.matrix
+        visible_axis = (rig.matrix_world @ toe.head) - current.translation
+        aim = base.screen(math.cos(pitch), math.sin(pitch), .055 if side=='Right' else -.055)
+        rotation = visible_axis.rotation_difference(aim) @ current.to_quaternion()
+        foot.matrix = rig.matrix_world.inverted() @ Matrix.LocRotScale(current.translation,rotation,current.to_scale())
+    bpy.context.view_layer.update()
+
+
 # Pose each frame with body mechanics; weapons are never burned into this render.
 def render_frame(actor,clip,index,count):
+    output_clip=clip
+    unarmed=clip.endswith('Unarmed')
+    clip=clip.removesuffix('Unarmed')
     base.CONFIG=CONFIG
     ppu=base.setup_scene(actor)
     source_actor='custodio' if actor=='custodio_sellado' else actor
@@ -98,7 +139,9 @@ def render_frame(actor,clip,index,count):
     elif library:
         action='Idle'
         progress=t
-        if clip=='Jump':action='Regular_Jump'
+        if clip=='Jump':
+            action='Regular_Jump'
+            progress=[.12,.20,.28,.36,.44,.52,.60,.66,.72,.78][index]
         elif clip=='Dead':action='dying_backwards'
         elif clip.startswith('Attack'):
             # Keep the same readable torso orientation through the entire attack.
@@ -117,8 +160,31 @@ def render_frame(actor,clip,index,count):
         if clip=='Idle':
             base.bend(rig,'Spine01',math.sin(t*math.tau)*1.4)
             hand=base.screen(.25,.91+.016*math.sin(t*math.tau),.32)
+        elif clip in ('Walk','Run'):
+            if clip=='Walk':
+                # Both animated foot targets stay planted through the weighted knee bend.
+                base.lower_hips(rig,.045+.025*math.cos(t*math.tau*2))
+                hips=rig.pose.bones['Hips']
+                shift=rig.matrix_world.inverted().to_3x3() @ (base.RIGHT*(.015*math.sin(t*math.tau)))
+                hips.matrix=Matrix.Translation(shift)@hips.matrix
+                bpy.context.view_layer.update()
+                base.bend(rig,'Spine01',4+1.5*math.sin(t*math.tau*2))
+                base.bend(rig,'Head',-3)
+            swing=math.sin(t*math.tau)
+            hand=base.screen(.22+.10*swing,.95+.045*math.cos(t*math.tau),.32)
+            angle=-.50+.12*swing
+            if clip=='Run':
+                pose_run_legs(rig, t)
+                base.bend(rig,'Spine01',12+1.6*math.cos(t*math.tau*2))
+                base.bend(rig,'Head',-8)
+                drive=math.cos(t*math.tau)
+                hand=base.screen(.24+.07*drive,.99+.035*drive,.32)
+                other=base.screen(.10-.27*drive,1.04-.09*drive,-.24)
+                angle=-.49+.07*drive
+                if unarmed:
+                    hand=base.screen(.10+.30*drive,1.04+.09*drive,.26)
         elif clip=='Jump':
-            hand=base.screen(.22,1.0,.32);angle=.35
+            hand=base.screen(.22,1.0,.32);angle=.20
         elif clip=='Hurt':
             envelope=math.sin(t*math.pi)
             base.lower_hips(rig,.10*envelope)
@@ -143,6 +209,13 @@ def render_frame(actor,clip,index,count):
             angle=pose['angle']
             base.bend(rig,'Spine01',pose['lean'])
             if pose['lower']:base.lower_hips(rig,pose['lower'])
+            if family=='Sword':
+                weight=0.08*t if phase=='Active' else .08*(1-t) if phase=='Recovery' else 0.0
+                hips=rig.pose.bones['Hips']
+                shift=rig.matrix_world.inverted().to_3x3() @ (base.RIGHT*weight)
+                hips.matrix=Matrix.Translation(shift)@hips.matrix
+                bpy.context.view_layer.update()
+                base.bend(rig,'Head',-pose['lean']*.35)
     elif actor.startswith('custodio'):
         scale=.65
         if clip=='Idle':
@@ -197,18 +270,21 @@ def render_frame(actor,clip,index,count):
             hand=base.screen(.4+.10*t,1.35+.15*t);other=base.screen(-.5,1.5)
             base.bend(rig,'Spine01',-12*math.sin(t*math.pi));visible=False
     ground(rig)
-    if clip!='Dead':
-        base.hand_target(rig,'Right',hand);base.hand_target(rig,'Left',other)
+    if clip!='Dead' and (not unarmed or clip=='Run'):
+        base.hand_target(rig,'Right',hand)
+        if actor!='baldwin' or clip not in ('Idle','Walk','Jump'):
+            base.hand_target(rig,'Left',other)
         if actor=='baldwin':
-            right_pole=pose['pole'] if clip.startswith('Attack') else (-.45,.85,.60) if clip=='Dash' else (.60,1.00,.60)
-            for side,point in [('Right',right_pole),('Left',(-.25,.95,.50))]:
+            right_pole=pose['pole'] if clip.startswith('Attack') else (-.45,.85,.60) if clip=='Dash' else (.15,.93,.50) if clip=='Run' else (.60,1.00,.60)
+            for side,point in [('Right',right_pole),('Left',(-.19,.92,-.45) if clip=='Run' else (-.25,.95,.50))]:
+                if not rig.pose.bones[side+'ForeArm'].constraints:continue
                 bpy.ops.object.empty_add(location=base.screen(*point))
                 pole=bpy.context.object
                 pole.name=side+' visible attack elbow pole'
                 rig.pose.bones[side+'ForeArm'].constraints[-1].pole_target=pole
         bpy.context.view_layer.update();ground(rig)
     wrist=rig.matrix_world @ rig.pose.bones['RightHand'].head
-    if actor=='baldwin' and clip!='Dead':wrist=orient_gripping_hand(rig,angle)
+    if actor=='baldwin' and clip!='Dead' and not unarmed:wrist=orient_gripping_hand(rig,angle)
     if actor=='custodio_sellado' or actor=='abad':
         mats={'copper':base.material('copper',(.3,.12,.055),.45),
               'ivory':base.material('ivory',(.8,.73,.58),.2),
@@ -220,10 +296,10 @@ def render_frame(actor,clip,index,count):
     w,h,px,py,_,_=CONFIG[actor]
     root_y=96 if actor in ('baldwin','abad') else 72
     row={'hand':[round(wrist.dot(base.RIGHT)*ppu,4),round(py-root_y-wrist.z*ppu,4)],
-         'angle':round(-angle,5),'weapon':weapon,'weapon_scale':scale,'weapon_visible':visible}
+         'angle':round(-angle,5),'weapon':weapon,'weapon_scale':scale,'weapon_visible':visible and not unarmed}
     if actor=='baldwin' and clip=='Dead' and index>=7:
         row['hand']=[30,29];row['angle']=0;row['weapon_visible']=False
-    folder=ART/'frames'/actor/clip;folder.mkdir(parents=True,exist_ok=True)
+    folder=ART/'frames'/actor/output_clip;folder.mkdir(parents=True,exist_ok=True)
     bpy.context.scene.render.filepath=str(folder/f'{index:03d}.png')
     bpy.ops.render.render(write_still=True)
     return row
@@ -239,12 +315,19 @@ def main():
         if args.clip and args.clip!=clip:continue
         poses=[render_frame(actor,clip,i,count) for i in range(count)]
         rows[clip]={'count':count,'fps':16.0 if clip in ('Walk','Advance') else 8.0 if clip=='Idle' else 24.0,
-                    'loop':clip in ('Idle','Walk','Run','Advance'),'poses':poses}
+                    'loop':clip.removesuffix('Unarmed') in ('Idle','Walk','Run','Advance'),'poses':poses}
         if clip=='Dash':rows[clip]['fps']=60.0
-        if clip=='Idle':rows[clip]['fps']=4.0 if actor=='baldwin' else 3.0 if actor=='acolito' else 2.0
-        # Twice the measured in-place foot range, projected through the side camera.
-        if clip in ('Walk','Run') and actor=='baldwin':rows[clip]['stride_px']=54.5 if clip=='Walk' else 64.4
-    (ART/f'{actor}_poses.json').write_text(json.dumps(rows,indent=2)+'\n')
+        if clip.startswith('Idle'):rows[clip]['fps']=4.0 if actor=='baldwin' else 3.0 if actor=='acolito' else 2.0
+        # World distance per cycle from travel during the planted part of the run.
+        if clip.removesuffix('Unarmed') in ('Walk','Run') and actor=='baldwin':rows[clip]['stride_px']=54.5 if clip.startswith('Walk') else round(RUN_TRAVEL * 64 / 1.75 / RUN_CONTACT, 2)
+    if args.clip:
+        with (ART/f'{actor}_poses.lock').open('w') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            latest=json.loads(datafile.read_text()) if datafile.exists() else {}
+            latest[args.clip]=rows[args.clip]
+            datafile.write_text(json.dumps(latest,indent=2)+'\n')
+    else:
+        datafile.write_text(json.dumps(rows,indent=2)+'\n')
 
 
 if __name__=='__main__':main()

@@ -5,6 +5,8 @@ extends Area2D
 
 @export var target_room: String = ""
 @export var target_spawn: String = "start"
+@export var required_mask: String = ""
+@export var manual_interaction: bool = false
 @export var ends_run: bool = false
 @export var size: Vector2 = Vector2(32, 96)
 ## Marco provisional. Se apaga cuando la sala pone su propio arco.
@@ -21,12 +23,24 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
+	if not manual_interaction and not RunSession.of(self).expedition:
+		try_travel(body)
+
+func expedition_block_reason(origin: String, masks: Array) -> String:
+	var expedition := RunSession.of(self).expedition
+	var destination := expedition.EPILOGUE if ends_run else target_room
+	return expedition.passage_block_reason(origin, destination, masks)
+
+func try_travel(body: Node2D) -> void:
 	if not body.is_in_group("player") or body.health.is_dead():
 		return
+	var session := RunSession.of(self)
+	if not session.expedition and not required_mask.is_empty() and not body.inventory.to_state().masks.has(required_mask):
+		return
 	if ends_run:
-		RunSession.of(self).finish_run()
+		session.finish_run()
 	else:
-		RunSession.of(self).travel(target_room, target_spawn, body)
+		session.travel(target_room, target_spawn, body)
 
 ## Marco de puerta en marfil.
 func _draw() -> void:

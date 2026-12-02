@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Sprites/Environment/Cripta/chain.png" id="1_chain"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chain"]
+atlas = ExtResource("1_chain")
+region = Rect2(0, 12, 8, 32)
+
+[node name="CisternaSeal" type="Node2D"]
+z_index = -1
+
+[node name="Shutter" type="Polygon2D" parent="."]
+color = Color(0.13, 0.15, 0.17, 1)
+polygon = PackedVector2Array(0, 13, 6, 19, 9, 27, 10, 45, -9, 45, -9, 27, -6, 19)
+
+[node name="Inset" type="Polygon2D" parent="."]
+color = Color(0.24, 0.26, 0.27, 1)
+polygon = PackedVector2Array(0, 16, 5, 21, 7, 27, 8, 43, -7, 43, -7, 27, -5, 21)
+
+[node name="BraceDown" type="Polygon2D" parent="."]
+color = Color(0.63, 0.60, 0.54, 1)
+polygon = PackedVector2Array(-8, 24, -5, 23, 9, 42, 7, 44)
+
+[node name="BraceUp" type="Polygon2D" parent="."]
+color = Color(0.74, 0.70, 0.62, 1)
+polygon = PackedVector2Array(-9, 41, 5, 23, 8, 24, -7, 44)
+
+[node name="Chain" type="Sprite2D" parent="."]
+position = Vector2(0, 36)
+rotation = 1.5707964
+scale = Vector2(0.65, 0.6)
+texture = SubResource("AtlasTexture_chain")

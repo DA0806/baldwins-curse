@@ -1,0 +1,111 @@
+{
+  "method": "local Blender geometry + Meshy custodian rig reused for stone statue",
+  "paid_generations": 0,
+  "files": {
+    "Sprites/Environment/Atrio/bg_far.png": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "7062fe7b9caab7839e13f680fcb0452d9afdc6ecb3c05e98b902b1cfaa2c8255"
+    },
+    "Sprites/Environment/Atrio/bg_mid.png": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "2c08555c18a0353181b482344adb2864998b51a756c62a759cc398d20f187330"
+    },
+    "Sprites/Environment/Cripta/bg_far.png": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "83e5616251319ad72c32e8207fa506d4d7edfc704c83a80e2518f3a217c317ce"
+    },
+    "Sprites/Environment/Cripta/bg_mid.png": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "8c98eeef5a4c88a672c455fd4104d1d0cc0fcfba0ea345fcbde96da3e37259f8"
+    },
+    "Sprites/Environment/Capilla/bg_far.png": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "b51c84fdf5a2aed977f9faeed0c17b144611a9aa1bc1e3a3ebf79fd87131c45d"
+    },
+    "Sprites/Environment/Capilla/bg_mid.png": {
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "40fe028199b31ff6ea9b11f118e2cc08ce03e6e67f294dae1d3499ddab5381d3"
+    },
+    "Sprites/Environment/Atrio/banner.png": {
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "2710e015466298c44867cea083cd6ac35deca693b8c20582b4af26cb884b23ab"
+    },
+    "Sprites/Environment/Cripta/coffin.png": {
+      "size": [
+        32,
+        16
+      ],
+      "sha256": "6d0313a940c1916242244a145388c591f3c021923c35e0a18ccd23f5c9c7be49"
+    },
+    "Sprites/Environment/Cripta/candles.png": {
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "5b7777327bf57b8e989250a4a0ac799704145b578d2e6b2cc7230e178029e8cf"
+    },
+    "Sprites/Environment/Cripta/chain.png": {
+      "size": [
+        8,
+        64
+      ],
+      "sha256": "d24c3fd0a5184bc804f1596b599b1265196a2aa6c05442236a9f21ca6b778fce"
+    },
+    "Sprites/Environment/Cripta/niche_skulls.png": {
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "7645f1ef3b5ab7463fdd3cc0119213b2a18eaadeff295c3e74a0e959fda45763"
+    },
+    "Sprites/Environment/Capilla/lectern.png": {
+      "size": [
+        16,
+        32
+      ],
+      "sha256": "aa3258736669c456eeedfc5c741928f71bb8efc519d8f29c95620ceb8a6a30c2"
+    },
+    "Sprites/Environment/Capilla/altar.png": {
+      "size": [
+        48,
+        32
+      ],
+      "sha256": "9074f29dabd0466e5d544daed0c4bf254c639e1ff80f729da1a8c56a3d8d12a9"
+    },
+    "Sprites/Environment/Capilla/statue.png": {
+      "size": [
+        32,
+        64
+      ],
+      "sha256": "0056190fb902d8c183e424e0a61bc34e53a17ebee5e95bd2b74069486448d431"
+    },
+    "Sprites/Environment/Common/inscription.png": {
+      "size": [
+        32,
+        24
+      ],
+      "sha256": "23e56f6c69949b00465357a880d6d1a457bf255dbc83ba037e0f59d19887de4f"
+    }
+  }
+}

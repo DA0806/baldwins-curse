@@ -28,6 +28,12 @@ const STATE_VERSION: int = 1
 const FIRST_ROOM: String = "atrio_1"
 const START_SPAWN: String = "start"
 ## Ruta de la campaña (docs/etapa5/ruta.md). Los IDs son el contrato del guardado.
+const EXPEDITION_ROOMS := {
+	"torre": "res://Scenes/Rooms/Torre.tscn",
+	"desague": "res://Scenes/Rooms/Desague.tscn",
+	"osario": "res://Scenes/Rooms/Osario.tscn",
+	"cisterna": "res://Scenes/Rooms/Cisterna.tscn",
+}
 const ROOMS: Dictionary = {
 	"atrio_1": "res://Scenes/Rooms/Atrio1.tscn",
 	"atrio_2": "res://Scenes/Rooms/Atrio2.tscn",
@@ -48,6 +54,11 @@ const ENDING_SCENE: String = "res://Scenes/Ending.tscn"
 const FADE_TIME: float = 0.25
 ## Fundido del ambiente al entrar o salir de una sala con otro ambiente.
 const AMBIENCE_FADE: float = 0.8
+
+const Expedition = preload("res://Scripts/Rooms/Expedition.gd")
+var expedition: Expedition
+var expedition_requested := false
+var records: Array[float] = []
 
 var run_active: bool = false
 var finished: bool = false
@@ -157,6 +168,8 @@ func is_collected(unique_id: String) -> bool:
 func mark_collected(unique_id: String) -> void:
 	if not unique_id.is_empty():
 		collected[unique_id] = true
+		if expedition and unique_id.begins_with("mission/"):
+			expedition.complete_mission(unique_id.get_slice("/", 1))
 
 # ---------------------------------------------------------------- flujo
 
@@ -202,6 +215,11 @@ func is_active_checkpoint(room_id: String, spawn_id: String) -> bool:
 ## enemigos y objetos transitorios vuelven a su estado inicial; las recogidas
 ## únicas guardadas no reaparecen.
 func restore_checkpoint() -> bool:
+	if expedition:
+		if _changing:
+			return false
+		_reset_expedition()
+		return _change_scene(ROOMS[FIRST_ROOM])
 	if checkpoint.is_empty() or _changing:
 		return false
 	retries += 1
@@ -209,19 +227,50 @@ func restore_checkpoint() -> bool:
 	for unique_id in checkpoint.get("collected", []):
 		collected[unique_id] = true
 	_pending = checkpoint.duplicate(true)
-	return _change_scene(ROOMS.get(checkpoint.get("room_id"), ""))
+	var changed := _change_scene(ROOMS.get(checkpoint.get("room_id"), ""))
+	if changed:
+		save_progress()
+	return changed
+
+func _reset_expedition() -> void:
+	expedition = Expedition.new()
+	expedition.setup()
+	collected.clear()
+	checkpoint.clear()
+	_pending.clear()
+	run_time = 0.0
+	expedition.enqueue("La Vera Cruz te devuelve al inicio. Has perdido el equipo y el progreso.")
 
 ## Cruce de salida: lleva el estado actual (con la salud actual) a otra sala.
 func travel(room_id: String, spawn_id: String, player: Node) -> bool:
-	if _changing or not ROOMS.has(room_id):
+	var path: String = ROOMS.get(room_id, EXPEDITION_ROOMS.get(room_id, "") if expedition else "")
+	if _changing or path.is_empty():
 		return false
+	if expedition:
+		var current: String = get_tree().current_scene.room_id
+		var masks: Array = player.inventory.to_state().masks
+		if not expedition.passage_block_reason(current, room_id, masks).is_empty():
+			return false
+		var loose: Array[Dictionary] = []
+		for node in get_tree().get_nodes_in_group(ItemPickup.GROUP):
+			var pickup := node as ItemPickup
+			if pickup and not pickup.is_queued_for_deletion() and pickup.unique_id.is_empty() and pickup.item_data:
+				loose.append({"id": pickup.item_data.id, "position": pickup.global_position})
+		expedition.loose_items[current] = loose
+		expedition.move(current, room_id)
 	_pending = capture(room_id, spawn_id, player, player.health.current)
-	return _change_scene(ROOMS[room_id])
+	return _change_scene(path)
 
 func finish_run() -> void:
 	if _changing or finished:
 		return
+	if expedition:
+		var current: String = get_tree().current_scene.room_id
+		if not expedition.passage_block_reason(current, expedition.EPILOGUE, []).is_empty():
+			return
 	finished = true
+	if expedition:
+		expedition.add_record(records, run_time)
 	save_progress()
 	run_finished.emit()
 	set_ambience(null)
@@ -233,6 +282,8 @@ func continue_game() -> bool:
 	var result := SaveGame.load_game()
 	if not result.can_continue() or _changing:
 		return false
+	expedition = null
+	expedition_requested = false
 	var data: Dictionary = result.data
 	checkpoint = data.checkpoint
 	run_active = true
@@ -282,13 +333,21 @@ func restart_from_checkpoint() -> void:
 ## Vuelve al título. El progreso ya está guardado en el último brasero.
 func go_to_title() -> void:
 	_close_pause()
+	expedition = null
+	expedition_requested = false
 	run_active = false
 	_changing = false
 	_change_scene(TITLE_SCENE)
 
 ## Campaña desde el principio: plano de entrada y después new_run().
 ## Es el punto de conexión del menú de la etapa 6.
+func start_expedition() -> void:
+	start_campaign()
+	expedition_requested = true
+
 func start_campaign() -> void:
+	expedition_requested = false
+	expedition = null
 	run_active = false
 	finished = false
 	_changing = false
@@ -297,7 +356,13 @@ func start_campaign() -> void:
 
 ## Partida nueva desde la primera sala, sin estado previo.
 func new_run() -> void:
-	_persist = true
+	expedition = null
+	if expedition_requested:
+		expedition = Expedition.new()
+		expedition.setup()
+		expedition.enqueue("Expedición de la Vera Cruz · M: mapa · Al morir pierdes todo.")
+	expedition_requested = false
+	_persist = expedition == null
 	run_active = false
 	finished = false
 	checkpoint = {}
@@ -317,6 +382,11 @@ func _transition(path: String) -> void:
 	var tween := create_tween()
 	tween.tween_property(_fade_rect, "color:a", 1.0, FADE_TIME)
 	await tween.finished
+	if expedition and not _pending.is_empty():
+		var departing_player := get_tree().get_first_node_in_group("player")
+		if departing_player and departing_player.health.is_dead():
+			_reset_expedition()
+			path = ROOMS[FIRST_ROOM]
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
 	await get_tree().process_frame

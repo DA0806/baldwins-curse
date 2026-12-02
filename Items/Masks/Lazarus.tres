@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MaskData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Classes/MaskData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Masks/Mask_Pilgrim.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/World/mask_pilgrim.png" id="3_world"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mask_lazarus"
+name = "Máscara de Lázaro"
+icon = ExtResource("2_icon")
+world_texture = ExtResource("3_world")
+item_type = 1
+effect = 1
+passive_stat_multiplier = 0.9
+received_damage_scale = 1.0
+combo_effect_id = ""
+swap_cooldown = 0.25
+description = "−10 % daño recibido · cambio ágil (0,25 s)"

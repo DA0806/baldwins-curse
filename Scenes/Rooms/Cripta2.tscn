@@ -60,6 +60,7 @@ top_texture = ExtResource("9_r")
 
 [node name="Platforms" type="StaticBody2D" parent="."]
 script = ExtResource("7_r")
+buttress_floor = 256.0
 blocks = Array[Rect2]([Rect2(560, 192, 96, 16)])
 color = Color(0.22, 0.17, 0.15, 1)
 fill_texture = ExtResource("10_r")
